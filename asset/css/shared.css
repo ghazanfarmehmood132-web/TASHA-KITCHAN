@@ -1,0 +1,5 @@
+/* TASHA Kitchen - shared chhoti styles */
+.btn-buy-now { background: #c0392b; color: #fff; font-weight: bold; }
+.btn-buy-now:hover { background: #a93226; color: #fff; }
+.btn-add-cart { background: #2c3e50; color: #fff; font-weight: bold; }
+.btn-add-cart:hover { background: #1a252f; color: #fff; }

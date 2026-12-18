@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Cart - TASHA Kitchen</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="asset/css/shared.css">
+</head>
+<body>
+<div class="container py-5" style="max-width:800px">
+  <button type="button" class="btn btn-outline-secondary mb-3" onclick="history.back()">&larr; Back</button>
+  <h1 class="mb-4">Your Cart</h1>
+  <div id="cart-items"></div>
+  <h4 class="mt-3">Total: <span id="cart-total">Rs. 0</span></h4>
+  <hr>
+  <h3 class="mt-4">Order karne ke liye details dein</h3>
+  <form id="order-form" class="mt-3">
+    <div class="mb-3"><input class="form-control" name="name" placeholder="Aap ka naam" required></div>
+    <div class="mb-3"><input class="form-control" name="phone" placeholder="Phone number" required></div>
+    <div class="mb-3"><textarea class="form-control" name="address" placeholder="Poora address" required></textarea></div>
+    <button class="btn btn-buy-now w-100" type="submit">PLACE ORDER</button>
+  </form>
+  <p id="order-msg" class="mt-3"></p>
+  <p class="text-muted small mt-4">TASHA Kitchen, Korangi Crossing, Allah Wala Town, Karachi | +92 318 8974698 | ghazanfarmehmood132@gmail.com</p>
+</div>
+<script>
+// Cart dikhao
+function getCart(){return JSON.parse(localStorage.getItem('tasha_cart')||'[]');}
+function render(){
+  var cart=getCart(), html='', total=0;
+  if(!cart.length){ html='<p>Cart khaali hai. <a href="shop.html">Shop par jayein</a></p>'; }
+  cart.forEach(function(i,idx){
+    total+=i.price*i.qty;
+    html+='<div class="d-flex justify-content-between border p-3 mb-2"><span>'+i.name+' x '+i.qty+'</span>'+
+      '<span>Rs. '+(i.price*i.qty).toLocaleString()+
+      ' <button class="btn btn-sm btn-outline-danger ms-2" onclick="removeItem('+idx+')">Remove</button></span></div>';
+  });
+  document.getElementById('cart-items').innerHTML=html;
+  document.getElementById('cart-total').innerText='Rs. '+total.toLocaleString();
+}
+function removeItem(idx){var c=getCart();c.splice(idx,1);localStorage.setItem('tasha_cart',JSON.stringify(c));render();}
+render();
+
+// Order backend database ko bhejo (PHP hosting par chalega)
+document.getElementById('order-form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var cart=getCart();
+  if(!cart.length){alert('Cart khaali hai');return;}
+  var fd=new FormData(e.target);
+  fd.append('cart',JSON.stringify(cart));
+  fetch('backend/api/order.php',{method:'POST',body:fd})
+    .then(function(r){return r.json();})
+    .then(function(d){
+      document.getElementById('order-msg').innerText=d.message||'Order mil gaya. Shukriya!';
+      localStorage.removeItem('tasha_cart'); render();
+    })
+    .catch(function(){
+      // Agar backend live nahi hai to WhatsApp par order bhej do
+      var lines=cart.map(function(i){return i.name+' x '+i.qty+' = Rs. '+(i.price*i.qty);});
+      var text='Assalam o Alaikum, mujhe order karna hai:%0A'+encodeURIComponent(lines.join('\n'))+
+        '%0AName: '+encodeURIComponent(fd.get('name'))+'%0APhone: '+encodeURIComponent(fd.get('phone'))+
+        '%0AAddress: '+encodeURIComponent(fd.get('address'));
+      document.getElementById('order-msg').innerHTML=
+        'Online order system jald aa raha hai. Order WhatsApp par bhejne ke liye <a href="https://wa.me/923188974698?text='+text+'" target="_blank">yahan click karein</a>.';
+    });
+});
+</script>
+</body>
+</html>
