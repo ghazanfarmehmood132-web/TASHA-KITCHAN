@@ -48,6 +48,10 @@ document.getElementById('order-form').addEventListener('submit',function(e){
   var cart=getCart();
   if(!cart.length){alert('Cart khaali hai');return;}
   var fd=new FormData(e.target);
+  // Order is browser me bhi save karo taake demo admin me nazar aaye
+  var orders=JSON.parse(localStorage.getItem('tasha_orders')||'[]');
+  orders.push({name:fd.get('name'),phone:fd.get('phone'),address:fd.get('address'),items:cart,total:cart.reduce(function(s,i){return s+i.price*i.qty;},0),status:'pending',date:new Date().toLocaleString()});
+  localStorage.setItem('tasha_orders',JSON.stringify(orders));
   fd.append('cart',JSON.stringify(cart));
   fetch('backend/api/order.php',{method:'POST',body:fd})
     .then(function(r){return r.json();})

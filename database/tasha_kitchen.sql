@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS users (
   name VARCHAR(100) NOT NULL,
   email VARCHAR(150) NOT NULL UNIQUE,
   password VARCHAR(255) NOT NULL,
+  is_admin TINYINT DEFAULT 0,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -199,3 +200,9 @@ INSERT INTO products (name, category, price, image, detail_page) VALUES
 ('Deluxe Airfryer AG-2126', 'Cookware', 39100, 'asset/images/airfryerAG-2126B.webp', 'card_tendetail.html'),
 ('AG-2121 Deluxe Air Fryer', 'Cookware', 33550, 'asset/images/AG-2121A.avif', 'card_threedetail.html'),
 ('AG-2025 Deluxe Air Fryer', 'Cookware', 41900, 'asset/images/ag-2123-deluxe-air-fryer-2.webp', 'card_twodetail.html');
+
+-- Admin user (Admin Panel login ke liye)
+-- Email: admin@tashakitchen.pk | Password: TashaAdmin@123 (baad me badal lena)
+INSERT INTO users (name, email, password, is_admin) VALUES
+('Admin', 'admin@tashakitchen.pk', '$2y$10$jYJPfgSZe/vcWe6GaqqaT.GWKmGqYSa5jILJg3lfx7Q95Y1AECPmG', 1)
+ON DUPLICATE KEY UPDATE is_admin = 1;
