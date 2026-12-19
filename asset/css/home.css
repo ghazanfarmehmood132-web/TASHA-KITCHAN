@@ -203,13 +203,26 @@ img {
 
 /* ====== PARALLAX STYLES ====== */
 .parallax {
+    position: relative;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     padding: 80px 20px;
     text-align: center;
-    background: fixed;
-    filter: brightness(0.6);
+    overflow: hidden;
+}
+
+/* Dark overlay sirf image par, text par nahi */
+.parallax::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.parallax > * {
+    position: relative;
+    z-index: 1;
 }
 
 .parallax h1 {
@@ -218,22 +231,47 @@ img {
     font-size: 3.5rem;
     letter-spacing: 3px;
     text-shadow: 3px 3px 10px #000000;
+    margin: 0;
 }
 
 .parallax.second {
-    background-size: cover;
-    /* padding: 100px 40px; */
-    background-repeat:no-repeat ;
     width: 100%;
     height: 700px;
-    filter: brightness(0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+}
+
+.parallax.second .parallax-text {
+    width: 100%;
+    min-width: 0;
+    max-width: 800px;
+    text-align: center;
 }
 
 .parallax.second h2 {
+    color: #F4511E;
+    font-size: 2.6rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.parallax.second p {
     color: #ffffff;
-    font-size: 1.6rem;
-    line-height: 1.9;
-    text-shadow: 2px 2px 5px #000000;
+    font-size: 1.25rem;
+    line-height: 1.7;
+    margin: 0;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.9);
+}
+
+/* Asal parallax effect sirf desktop par, mobile par image kharab hoti hai */
+@media (min-width: 992px) {
+    .parallax,
+    .parallax.second {
+        background-attachment: fixed;
+    }
 }
 
 .container .fw-bold.border-bottom {
@@ -542,7 +580,7 @@ img {
 @media (max-width: 575.98px) {
     .parallax,
     .parallax.second {
-        background-attachment: fixed;
+        background-attachment: scroll;
     }
 
     .parallax {
@@ -554,16 +592,19 @@ img {
     }
 
     .parallax.second {
-        padding: 60px 15px;
+        height: auto;
+        min-height: 340px;
+        padding: 48px 20px;
     }
 
     .parallax.second h2 {
-        font-size: 1.1rem;
-        line-height: 1.5;
+        font-size: 1.9rem;
+        margin-bottom: 12px;
     }
 
-    .parallax.second br {
-        display: none;
+    .parallax.second p {
+        font-size: 1rem;
+        line-height: 1.6;
     }
 }
 
@@ -572,8 +613,16 @@ img {
         font-size: 2.5rem;
     }
 
+    .parallax.second {
+        height: 480px;
+    }
+
     .parallax.second h2 {
-        font-size: 1.3rem;
+        font-size: 2.1rem;
+    }
+
+    .parallax.second p {
+        font-size: 1.1rem;
     }
 }
 /* Extra Small (Mobiles) */
