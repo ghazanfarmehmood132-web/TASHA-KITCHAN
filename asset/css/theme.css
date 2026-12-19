@@ -140,3 +140,21 @@ footer a:hover, .footer-section a:hover { color: #F4511E !important; opacity: 1 
     .contact-card { padding: 30px 20px 55px !important; }
     .main-title { font-size: 2.4rem !important; }
 }
+
+/* Icons - FontAwesome font wapas (footer * wali Segoe UI setting icons ko tor rahi thi, khaali dabbe aa rahe thay) */
+footer i.fa, footer i.fas, footer i.fa-solid,
+.footer-section i.fa, .footer-section i.fas, .footer-section i.fa-solid {
+    font-family: "Font Awesome 6 Free" !important; font-weight: 900 !important;
+}
+footer i.far, footer i.fa-regular,
+.footer-section i.far, .footer-section i.fa-regular {
+    font-family: "Font Awesome 6 Free" !important; font-weight: 400 !important;
+}
+footer i.fab, footer i.fa-brands,
+.footer-section i.fab, .footer-section i.fa-brands {
+    font-family: "Font Awesome 6 Brands" !important; font-weight: 400 !important;
+}
+/* Poori site par bhi icons ka font pakka rakho (header/search/menu) */
+i.fa, i.fas, i.fa-solid { font-family: "Font Awesome 6 Free"; font-weight: 900; }
+i.far, i.fa-regular { font-family: "Font Awesome 6 Free"; font-weight: 400; }
+i.fab, i.fa-brands { font-family: "Font Awesome 6 Brands"; font-weight: 400; }
