@@ -1,7 +1,7 @@
 <?php
 // Database connection - hosting par ye details apni hosting wali se badal dena
 $host = 'localhost';
-$dbname = 'tasha_kitchen';
+$dbname = 'kivoz_kitchen';
 $username = 'root';
 $password = '';
 

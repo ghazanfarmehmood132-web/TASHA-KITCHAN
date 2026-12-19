@@ -1,4 +1,4 @@
-# TASHA Kitchen
+# KIVOZ
 
 Kitchen appliances ki e-commerce website — HTML, CSS, Bootstrap aur JavaScript se bani hui.
 Banane wala: Ghazanfar Mehmood, Karachi.
@@ -11,7 +11,7 @@ Banane wala: Ghazanfar Mehmood, Karachi.
 - `about.html`, `contact.html`, `feedbackform.html`, `form.html` (Login/Register)
 
 ## Backend Database (PHP + MySQL)
-- `database/tasha_kitchen.sql` — Database ki file. phpMyAdmin me `tasha_kitchen`
+- `database/kivoz_kitchen.sql` — Database ki file. phpMyAdmin me `kivoz_kitchen`
   naam ki database bana kar ye file Import karo. Is me 5 tables hain:
   products (150 asal products ke saath), users, orders, order_items, messages.
 - `backend/config.php` — Database connection. Hosting par apni details yahan likho.

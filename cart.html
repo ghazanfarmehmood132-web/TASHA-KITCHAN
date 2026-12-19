@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Your Cart - TASHA Kitchen</title>
+<title>Your Cart - KIVOZ</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="asset/css/shared.css">
 </head>
@@ -22,11 +22,11 @@
     <button class="btn btn-buy-now w-100" type="submit">PLACE ORDER</button>
   </form>
   <p id="order-msg" class="mt-3"></p>
-  <p class="text-muted small mt-4">TASHA Kitchen, Korangi Crossing, Allah Wala Town, Karachi | +92 318 8974698 | ghazanfarmehmood132@gmail.com</p>
+  <p class="text-muted small mt-4">KIVOZ, Korangi Crossing, Allah Wala Town, Karachi | +92 318 8974698 | ghazanfarmehmood132@gmail.com</p>
 </div>
 <script>
 // Cart dikhao
-function getCart(){return JSON.parse(localStorage.getItem('tasha_cart')||'[]');}
+function getCart(){return JSON.parse(localStorage.getItem('kivoz_cart')||'[]');}
 function render(){
   var cart=getCart(), html='', total=0;
   if(!cart.length){ html='<p>Cart khaali hai. <a href="shop.html">Shop par jayein</a></p>'; }
@@ -39,7 +39,7 @@ function render(){
   document.getElementById('cart-items').innerHTML=html;
   document.getElementById('cart-total').innerText='Rs. '+total.toLocaleString();
 }
-function removeItem(idx){var c=getCart();c.splice(idx,1);localStorage.setItem('tasha_cart',JSON.stringify(c));render();}
+function removeItem(idx){var c=getCart();c.splice(idx,1);localStorage.setItem('kivoz_cart',JSON.stringify(c));render();}
 render();
 
 // Order backend database ko bhejo (PHP hosting par chalega)
@@ -49,15 +49,15 @@ document.getElementById('order-form').addEventListener('submit',function(e){
   if(!cart.length){alert('Cart khaali hai');return;}
   var fd=new FormData(e.target);
   // Order is browser me bhi save karo taake demo admin me nazar aaye
-  var orders=JSON.parse(localStorage.getItem('tasha_orders')||'[]');
+  var orders=JSON.parse(localStorage.getItem('kivoz_orders')||'[]');
   orders.push({name:fd.get('name'),phone:fd.get('phone'),address:fd.get('address'),items:cart,total:cart.reduce(function(s,i){return s+i.price*i.qty;},0),status:'pending',date:new Date().toLocaleString()});
-  localStorage.setItem('tasha_orders',JSON.stringify(orders));
+  localStorage.setItem('kivoz_orders',JSON.stringify(orders));
   fd.append('cart',JSON.stringify(cart));
   fetch('backend/api/order.php',{method:'POST',body:fd})
     .then(function(r){return r.json();})
     .then(function(d){
       document.getElementById('order-msg').innerText=d.message||'Order mil gaya. Shukriya!';
-      localStorage.removeItem('tasha_cart'); render();
+      localStorage.removeItem('kivoz_cart'); render();
     })
     .catch(function(){
       // Agar backend live nahi hai to WhatsApp par order bhej do

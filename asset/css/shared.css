@@ -1,5 +1,14 @@
-/* TASHA Kitchen - shared chhoti styles */
+/* KIVOZ - shared chhoti styles */
 .btn-buy-now { background: #c0392b; color: #fff; font-weight: bold; }
 .btn-buy-now:hover { background: #a93226; color: #fff; }
 .btn-add-cart { background: #2c3e50; color: #fff; font-weight: bold; }
 .btn-add-cart:hover { background: #1a252f; color: #fff; }
+
+/* KIVOZ theme — navy, orange, teal (logo colors) */
+header, .navbar, .topbar { background-color: #0A2A6B !important; }
+header a, .navbar a, .topbar a { color: #ffffff !important; }
+footer, .footer { background-color: #071C47 !important; color: #ffffff; }
+footer a, .footer a { color: #dbe6ff !important; }
+.btn-primary, .buy-btn, .shop-now-btn { background-color: #F4511E !important; border-color: #F4511E !important; color: #ffffff !important; }
+.price, .product-price { color: #0A2A6B !important; }
+a:hover { color: #00A99D; }

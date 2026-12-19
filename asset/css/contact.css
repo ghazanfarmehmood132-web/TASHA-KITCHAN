@@ -42,14 +42,14 @@ body {
 
 .search-box input:focus {
     box-shadow: none;
-    border-color: #8F1402;
+    border-color: #F4511E;
 }
 
 .search-box button {
     border-radius: 0 25px 25px 0;
-    background: #8F1402;
+    background: #F4511E;
     color: white;
-    border: 1px solid #8F1402;
+    border: 1px solid #F4511E;
     padding: 0 20px;
     height: 45px;
     display: flex;
@@ -59,7 +59,7 @@ body {
 }
 
 .search-box button:hover {
-    background: #6d0f02;
+    background: #0A2A6B;
     color: white;
 }
 
@@ -79,12 +79,12 @@ body {
 }
 
 .navbar a:hover {
-    color: #8F1402 !important;
+    color: #F4511E !important;
     transform: scale(1.05);
 }
 
 .active-link {
-    border-bottom: 2px double #8F1402;
+    border-bottom: 2px double #F4511E;
 }
 .contact-section {
     background-image: url(../images/background\ image.webp);
@@ -106,7 +106,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #8F1402;
+    background: #F4511E;
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -224,7 +224,7 @@ body {
 
 .single-cta i {
     font-size: 1.8rem;
-    color: #8F1402;
+    color: #F4511E;
     background-color: #000000;
     width: 60px;
     height: 60px;
@@ -237,7 +237,7 @@ body {
 }
 
 .single-cta:hover i {
-    background-color: #8F1402;
+    background-color: #F4511E;
     color: #000000;
 }
 
@@ -254,7 +254,7 @@ body {
 /* Footer Widgets */
 .footer-widget-heading h3 {
     color: #000000;
-    border-bottom: 2px solid #8F1402;
+    border-bottom: 2px solid #F4511E;
     padding-bottom: 12px;
     display: inline-block;
     margin-bottom: 25px;
@@ -285,7 +285,7 @@ body {
 }
 
 .footer-social-icon a:hover {
-    background-color: #8F1402;
+    background-color: #F4511E;
     border-color: #ffffff;
     color: #000000;
     transform: translateY(-4px);
@@ -335,7 +335,7 @@ body {
 }
 
 .subscribe-form input:focus {
-    border-color: #8F1402;
+    border-color: #F4511E;
 }
 
 .subscribe-form button {
@@ -345,7 +345,7 @@ body {
     bottom: 5px;
     width: 44px;
     border-radius: 50px;
-    background-color: #8F1402;
+    background-color: #F4511E;
     color: #000000;
     border: none;
     transition: all 0.3s ease;
@@ -358,7 +358,7 @@ body {
 
 /* Copyright Area */
 .copyright-area {
-    border-top: 2px solid #8F1402;
+    border-top: 2px solid #F4511E;
     padding: 20px 0;
     margin-top: 30px;
 }
@@ -376,7 +376,7 @@ body {
 }
 
 .copyright-text a:hover {
-    color: #8F1402;
+    color: #F4511E;
 }
 
 .footer-menu ul {

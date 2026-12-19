@@ -1,11 +1,11 @@
-// TASHA Kitchen - cart ka simple system (browser ke localStorage me save hota hai)
+// KIVOZ - cart ka simple system (browser ke localStorage me save hota hai)
 // Backend database ke saath order bhejna cart.html se hota hai.
 
 function getCart() {
-  return JSON.parse(localStorage.getItem('tasha_cart') || '[]');
+  return JSON.parse(localStorage.getItem('kivoz_cart') || '[]');
 }
 function saveCart(cart) {
-  localStorage.setItem('tasha_cart', JSON.stringify(cart));
+  localStorage.setItem('kivoz_cart', JSON.stringify(cart));
 }
 
 // Detail page se product ka naam aur price parho

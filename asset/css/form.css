@@ -54,15 +54,15 @@ button {
 }
 
 .login-btn {
-    background-color: #8F1402;
+    background-color: #F4511E;
     color: #fff;
     margin-right: 10px;
 }
 
 .register-btn {
     background-color: black;
-    border: 1px solid #8F1402;
-    color: #8F1402;
+    border: 1px solid #F4511E;
+    color: #F4511E;
     margin-left: 10px;
 }
 
@@ -77,14 +77,14 @@ button {
 }
 
 .register-btn {
-    background-color: #8F1402;
+    background-color: #F4511E;
     color: #fff;
     margin-right: 10px;
 }
 
 .register-btn {
-    background-color: #8F1402;
-    border: 1px solid #8F1402;
+    background-color: #F4511E;
+    border: 1px solid #F4511E;
     color: white;
     margin-left: 10px;
 }
