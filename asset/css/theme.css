@@ -1,0 +1,83 @@
+/* KIVOZ theme - Shop page wali theme poori site par (orange + kaala + safed) */
+/* Ye file sab se aakhir me load hoti hai taake har page ke colors ek jese ho jayen */
+
+body { background-color: #f5f5f5; }
+
+/* Upar wali patti (logo + search) - safed, Shop page jesi */
+.top-bar { background-color: #ffffff !important; border-bottom: 1px solid #eeeeee !important; }
+.search-box button { background-color: #F4511E !important; border-color: #F4511E !important; color: #ffffff !important; }
+.search-box button:hover { background-color: #000000 !important; border-color: #000000 !important; }
+.search-box input:focus { border-color: #F4511E !important; }
+
+/* Menu - safed background, kaale lafz, hover par orange (Shop page jesa) */
+.navbar { background-color: #ffffff !important; }
+.navbar a, .navbar .nav-link, .navbar .nav-link.text-danger { color: #000000 !important; }
+.navbar a:hover, .navbar .nav-link:hover { color: #F4511E !important; }
+.navbar-toggler { border: 2px solid #000000 !important; margin: 8px 0; }
+.navbar-toggler-icon { filter: none; }
+.navbar .nav-link { padding-top: 12px; padding-bottom: 12px; }
+
+/* Buttons aur badges - sab orange, hover par kaale */
+.btn-danger, .btn-primary, .btn-buy-now, .buy-btn, .shop-now-btn, .btn-submit {
+    background-color: #F4511E !important; border-color: #F4511E !important; color: #ffffff !important;
+}
+.btn-danger:hover, .btn-primary:hover, .btn-buy-now:hover, .btn-submit:hover {
+    background-color: #000000 !important; border-color: #000000 !important; color: #ffffff !important;
+}
+.btn-add-cart { background-color: #000000 !important; color: #ffffff !important; }
+.btn-add-cart:hover { background-color: #F4511E !important; }
+.bg-danger, .badge.bg-danger { background-color: #F4511E !important; color: #ffffff !important; }
+.bg-info, .badge.bg-info { background-color: #000000 !important; color: #ffffff !important; }
+.border-danger { border-color: #F4511E !important; }
+.text-danger { color: #F4511E !important; }
+.price, .product-price { color: #F4511E !important; }
+a:hover { color: #F4511E; }
+
+/* Slider ke teer - orange, hover par kaale */
+#homeCarousel .carousel-control-prev, #homeCarousel .carousel-control-next { background-color: #F4511E !important; }
+#homeCarousel .carousel-control-prev:hover, #homeCarousel .carousel-control-next:hover { background-color: #000000 !important; }
+
+/* Footer - safed background, kaala text, orange accents (Shop page jesa) */
+footer, .footer, .footer-section, .footer-area { background-color: #ffffff !important; color: #030303 !important; }
+footer *, .footer-section * { color: #030303 !important; }
+footer h3, footer h4, .footer-widget-heading h3, .cta-text h4 { color: #000000 !important; }
+.footer-widget-heading h3 { border-bottom: 2px solid #F4511E !important; }
+footer a:hover, .footer-section a:hover { color: #F4511E !important; }
+.single-cta i { background-color: #000000 !important; color: #F4511E !important; }
+.single-cta:hover i { background-color: #F4511E !important; color: #000000 !important; }
+.footer-social-icon a { border: 2px solid #000000 !important; color: #000000 !important; }
+.footer-social-icon a:hover { background-color: #F4511E !important; border-color: #ffffff !important; color: #000000 !important; }
+.footer-logo img { width: 110px; height: auto; }
+.subscribe-form input {
+    background-color: transparent !important; color: #000000 !important; border: 2px solid #000000 !important;
+}
+.subscribe-form input::placeholder { color: #000000 !important; opacity: 0.5 !important; }
+.subscribe-form input:focus { border-color: #F4511E !important; }
+.subscribe-form button { background-color: #F4511E !important; color: #000000 !important; }
+.subscribe-form button:hover { background-color: #000000 !important; color: #ffffff !important; }
+.copyright-area { border-top: 2px solid #F4511E !important; }
+
+/* Contact page - heading form ke peeche na chhupe, WhatsApp button kone me */
+.main-title { margin-bottom: 34px !important; line-height: 1.15 !important; }
+.contact-card { margin-top: 10px; }
+.whatsapp-btn {
+    left: auto !important; right: 18px !important; bottom: 18px !important;
+    width: 54px !important; height: 54px !important; font-size: 27px !important;
+    background-color: #25D366 !important; color: #ffffff !important;
+}
+
+/* Mobile par footer set - columns ek ke neeche ek, saaf spacing */
+@media (max-width: 767.98px) {
+    .footer-section .footer-cta, .footer-section .footer-content { padding-top: 32px !important; padding-bottom: 8px !important; }
+    .footer-section .col-xl-4, .footer-section .col-md-4, .footer-section .col-md-6 { margin-bottom: 28px; }
+    .single-cta { gap: 14px; }
+    .single-cta i { width: 50px; height: 50px; font-size: 1.3rem; }
+    .cta-text span, .footer-text p { word-break: break-word; }
+    .footer-logo img { width: 95px; }
+    .footer-widget ul li { margin-bottom: 4px; }
+    .footer-widget ul li a { display: inline-block; padding: 6px 0; }
+    .footer-menu ul { justify-content: center; flex-wrap: wrap; padding: 0; }
+    .copyright-area { text-align: center; margin-top: 10px; }
+    .contact-card { padding: 30px 20px 55px !important; }
+    .main-title { font-size: 2.4rem !important; }
+}
