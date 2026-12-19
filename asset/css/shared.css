@@ -12,3 +12,12 @@ footer a, .footer a { color: #dbe6ff !important; }
 .btn-primary, .buy-btn, .shop-now-btn { background-color: #F4511E !important; border-color: #F4511E !important; color: #ffffff !important; }
 .price, .product-price { color: #0A2A6B !important; }
 a:hover { color: #00A99D; }
+
+/* KIVOZ footer readability fix */
+footer, .footer, .footer-section, .footer-area { background-color: #071C47 !important; }
+footer *, .footer *, .footer-section *, .footer-area * { color: #e8efff !important; }
+footer h1, footer h2, footer h3, footer h4, footer h5,
+.footer h1, .footer h2, .footer h3, .footer h4, .footer h5 { color: #ffffff !important; }
+footer a:hover, .footer a:hover { color: #F4511E !important; }
+footer input, .footer input { background-color: #0A2A6B !important; color: #ffffff !important; border: 1px solid #00A99D !important; }
+footer input::placeholder, .footer input::placeholder { color: #b9c8ee !important; }
