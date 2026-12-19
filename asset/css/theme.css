@@ -37,25 +37,66 @@ a:hover { color: #F4511E; }
 #homeCarousel .carousel-control-prev, #homeCarousel .carousel-control-next { background-color: #F4511E !important; }
 #homeCarousel .carousel-control-prev:hover, #homeCarousel .carousel-control-next:hover { background-color: #000000 !important; }
 
-/* Footer - safed background, kaala text, orange accents (Shop page jesa) */
-footer, .footer, .footer-section, .footer-area { background-color: #ffffff !important; color: #030303 !important; }
-footer *, .footer-section * { color: #030303 !important; }
-footer h3, footer h4, .footer-widget-heading h3, .cta-text h4 { color: #000000 !important; }
-.footer-widget-heading h3 { border-bottom: 2px solid #F4511E !important; }
-footer a:hover, .footer-section a:hover { color: #F4511E !important; }
-.single-cta i { background-color: #000000 !important; color: #F4511E !important; }
-.single-cta:hover i { background-color: #F4511E !important; color: #000000 !important; }
-.footer-social-icon a { border: 2px solid #000000 !important; color: #000000 !important; }
-.footer-social-icon a:hover { background-color: #F4511E !important; border-color: #ffffff !important; color: #000000 !important; }
-.footer-logo img { width: 110px; height: auto; }
-.subscribe-form input {
-    background-color: transparent !important; color: #000000 !important; border: 2px solid #000000 !important;
+/* Footer - gehra dark navy, safed text, orange accents (premium look) */
+footer, .footer, .footer-section, .footer-area {
+    background: linear-gradient(180deg, #101b33 0%, #0a1224 100%) !important;
+    color: #cfd6e4 !important;
+    border-top: 3px solid #F4511E;
+    font-family: 'Segoe UI', Arial, sans-serif !important;
+    font-weight: 400;
 }
-.subscribe-form input::placeholder { color: #000000 !important; opacity: 0.5 !important; }
+footer *, .footer-section * { color: #cfd6e4 !important; font-family: 'Segoe UI', Arial, sans-serif !important; }
+footer h3, footer h4, .footer-widget-heading h3, .cta-text h4 {
+    color: #ffffff !important; font-weight: 600 !important; letter-spacing: 0.3px;
+}
+.footer-widget-heading h3 { border-bottom: 2px solid #F4511E !important; padding-bottom: 10px; }
+footer a { text-decoration: none; }
+footer a:hover, .footer-section a:hover { color: #F4511E !important; opacity: 1 !important; }
+.footer-section .container { padding-left: 20px; padding-right: 20px; }
+.footer-cta { border-bottom: 1px solid rgba(255,255,255,0.12); padding-top: 26px !important; padding-bottom: 6px !important; }
+.footer-content { padding-top: 26px !important; padding-bottom: 10px !important; }
+/* Footer short rakho - lambe paragraph hata diye */
+.footer-content .row > div:first-child .footer-text,
+.footer-content .row > div:last-child .footer-text { display: none !important; }
+.subscribe-form { margin-top: 0 !important; }
+.footer-widget-heading h3 { margin-bottom: 14px !important; font-size: 1.1rem; }
+.footer-widget ul li { margin-bottom: 2px !important; }
+.single-cta i {
+    background-color: #F4511E !important; color: #ffffff !important;
+    box-shadow: 0 6px 16px rgba(244,81,30,0.35);
+}
+.single-cta:hover i { background-color: #ffffff !important; color: #F4511E !important; }
+.cta-text h4 { margin-bottom: 4px; font-size: 1.05rem; }
+.cta-text span { opacity: 1 !important; font-size: 0.95rem; line-height: 1.5; word-break: break-word; }
+.footer-text p { opacity: 1 !important; line-height: 1.7; font-size: 0.95rem; }
+.footer-widget ul li a { opacity: 1 !important; font-size: 0.95rem; text-transform: capitalize; }
+.footer-logo img {
+    width: 105px; height: auto; background-color: #ffffff;
+    border-radius: 50%; padding: 4px; margin-bottom: 16px;
+}
+.footer-social-icon span { color: #ffffff !important; font-weight: 600; display: block; margin-bottom: 12px; }
+.footer-social-icon a {
+    border: 1px solid rgba(255,255,255,0.35) !important; color: #ffffff !important;
+    width: 42px; height: 42px;
+}
+.footer-social-icon a i { color: #ffffff !important; }
+.footer-social-icon a:hover { background-color: #F4511E !important; border-color: #F4511E !important; }
+.subscribe-form input {
+    background-color: #16213c !important; color: #ffffff !important;
+    border: 1px solid rgba(255,255,255,0.25) !important;
+}
+.subscribe-form input::placeholder { color: #9aa7c2 !important; opacity: 1 !important; }
 .subscribe-form input:focus { border-color: #F4511E !important; }
-.subscribe-form button { background-color: #F4511E !important; color: #000000 !important; }
-.subscribe-form button:hover { background-color: #000000 !important; color: #ffffff !important; }
-.copyright-area { border-top: 2px solid #F4511E !important; }
+.subscribe-form button { background-color: #F4511E !important; color: #ffffff !important; }
+.subscribe-form button i { color: #ffffff !important; }
+.subscribe-form button:hover { background-color: #ffffff !important; color: #F4511E !important; }
+.subscribe-form button:hover i { color: #F4511E !important; }
+.copyright-area {
+    background-color: #070d1a !important;
+    border-top: 1px solid rgba(255,255,255,0.1) !important;
+    padding: 18px 0;
+}
+.copyright-text p { margin: 0; font-size: 0.9rem; color: #9aa7c2 !important; text-align: center; }
 
 /* Contact page - heading form ke peeche na chhupe, WhatsApp button kone me */
 .main-title { margin-bottom: 34px !important; line-height: 1.15 !important; }
@@ -68,10 +109,16 @@ footer a:hover, .footer-section a:hover { color: #F4511E !important; }
 
 /* Mobile par footer set - columns ek ke neeche ek, saaf spacing */
 @media (max-width: 767.98px) {
-    .footer-section .footer-cta, .footer-section .footer-content { padding-top: 32px !important; padding-bottom: 8px !important; }
-    .footer-section .col-xl-4, .footer-section .col-md-4, .footer-section .col-md-6 { margin-bottom: 28px; }
-    .single-cta { gap: 14px; }
-    .single-cta i { width: 50px; height: 50px; font-size: 1.3rem; }
+    .footer-section .footer-cta { padding-top: 22px !important; padding-bottom: 2px !important; }
+    .footer-section .footer-content { padding-top: 20px !important; padding-bottom: 4px !important; }
+    .footer-section .col-xl-4, .footer-section .col-md-4, .footer-section .col-md-6 { margin-bottom: 16px; }
+    .single-cta { gap: 12px; }
+    .single-cta i { width: 44px; height: 44px; font-size: 1.1rem; }
+    .footer-logo img { width: 80px !important; margin-bottom: 10px; }
+    .footer-social-icon span { display: inline-block; margin: 0 10px 0 0; vertical-align: middle; }
+    .footer-social-icon a { vertical-align: middle; }
+    .footer-widget ul { display: grid; grid-template-columns: 1fr 1fr; }
+    .copyright-area { padding: 14px 0; }
     .cta-text span, .footer-text p { word-break: break-word; }
     .footer-logo img { width: 95px; }
     .footer-widget ul li { margin-bottom: 4px; }
