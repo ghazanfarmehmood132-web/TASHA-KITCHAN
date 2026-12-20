@@ -173,7 +173,7 @@
     .social-btn.xapp{ background:#000000; border-color:#000000; color:#ffffff; }
     .social-btn:hover{ opacity:0.88; }
 
-    /* Gender / City select looks like input */
+    /* City select looks like input */
     .input-box select.form-control{ color:#555555; }
 
     /* On mobile, left panel becomes small */
@@ -277,12 +277,8 @@
                 </div>
                 <div class="col-6">
                   <div class="input-box">
-                    <i class="fa-solid fa-venus-mars field-icon"></i>
-                    <select class="form-control" id="reg-gender" required>
-                      <option value="">Gender</option>
-                      <option>Male</option>
-                      <option>Female</option>
-                    </select>
+                    <i class="fa-solid fa-location-dot field-icon"></i>
+                    <input type="text" class="form-control" id="reg-zip" placeholder="Zip Code" inputmode="numeric" maxlength="5" required>
                   </div>
                 </div>
               </div>
@@ -405,6 +401,11 @@
     }
     var pass = document.getElementById('reg-pass').value;
     var pass2 = document.getElementById('reg-pass2').value;
+    var zip = document.getElementById('reg-zip').value.replace(/[^0-9]/g, '');
+    if (zip.length !== 5) {
+      showMsg('register-msg', 'Enter a valid 5-digit zip code, e.g. 75000.', 'err');
+      return;
+    }
     if (pass.length < 6) {
       showMsg('register-msg', 'Password must be at least 6 characters.', 'err');
       return;
