@@ -870,3 +870,20 @@ h1, h2, h3, h4 { color: #071C47; }
 /* Header white, menu box transparent */
 .main-header { background: #ffffff !important; }
 .main-header .navbar, .main-nav { background: transparent !important; box-shadow: none !important; }
+
+/* Hero fix + best sellers */
+.hero-ref-text { position: relative; z-index: 2; }
+.hero-ref-products { min-width: 0; }
+.hero-ref-products img { mix-blend-mode: multiply; max-width: 32%; }
+.hero-ref-products .hp1 { height: 260px; }
+.hero-ref-products .hp2 { height: 215px; }
+.hero-ref-products .hp3 { height: 185px; }
+.hero-ref-products .hp4 { height: 160px; }
+.best-sellers { max-width: 1240px; margin: 10px auto 26px; padding: 0 12px; }
+.best-card { background: #ffffff; border: 1px solid #eeeeee; border-radius: 18px; padding: 16px; text-align: center; height: 100%; box-shadow: 0 4px 16px rgba(0,0,0,0.06); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.best-card:hover { transform: translateY(-5px); box-shadow: 0 14px 30px rgba(0,0,0,0.12); }
+.best-card img { height: 150px; width: 100%; object-fit: contain; }
+.best-card h6 { color: #071C47; font-weight: 700; margin: 12px 0 4px; font-size: 15px; }
+.best-card .stars { color: #F6A609; font-size: 13px; letter-spacing: 2px; }
+.best-card .price { color: #E65100; font-weight: 800; margin: 6px 0 12px; }
+.pay-badges span { color: #071C47 !important; }
