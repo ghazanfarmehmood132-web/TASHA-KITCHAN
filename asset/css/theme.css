@@ -1,15 +1,15 @@
-/* KIVOZ theme - Shop page wali theme poori site par (orange + kaala + safed) */
-/* Ye file sab se aakhir me load hoti hai taake har page ke colors ek jese ho jayen */
+/* KIVOZ theme - Shop page theme on whole site (orange + black + white) */
+/* This file loads last so every page has the same colors */
 
 body { background-color: #f5f5f5; }
 
-/* Upar wali patti (logo + search) - safed, Shop page jesi */
+/* Top bar (logo + search) - white, like Shop page */
 .top-bar { background-color: #ffffff !important; border-bottom: 1px solid #eeeeee !important; }
 .search-box button { background-color: #F4511E !important; border-color: #F4511E !important; color: #ffffff !important; }
 .search-box button:hover { background-color: #000000 !important; border-color: #000000 !important; }
 .search-box input:focus { border-color: #F4511E !important; }
 
-/* Menu - safed background, kaale lafz, hover par orange (Shop page jesa) */
+/* Menu - white background, black text, orange on hover */
 .navbar { background-color: #ffffff !important; }
 .navbar a, .navbar .nav-link, .navbar .nav-link.text-danger { color: #000000 !important; }
 .navbar a:hover, .navbar .nav-link:hover { color: #F4511E !important; }
@@ -17,7 +17,7 @@ body { background-color: #f5f5f5; }
 .navbar-toggler-icon { filter: none; }
 .navbar .nav-link { padding-top: 12px; padding-bottom: 12px; }
 
-/* Buttons aur badges - sab orange, hover par kaale */
+/* Buttons and badges - orange, black on hover */
 .btn-danger, .btn-primary, .btn-buy-now, .buy-btn, .shop-now-btn, .btn-submit {
     background-color: #F4511E !important; border-color: #F4511E !important; color: #ffffff !important;
 }
@@ -33,11 +33,11 @@ body { background-color: #f5f5f5; }
 .price, .product-price { color: #F4511E !important; }
 a:hover { color: #F4511E; }
 
-/* Slider ke teer - orange, hover par kaale */
+/* Slider arrows - orange, black on hover */
 #homeCarousel .carousel-control-prev, #homeCarousel .carousel-control-next { background-color: #F4511E !important; }
 #homeCarousel .carousel-control-prev:hover, #homeCarousel .carousel-control-next:hover { background-color: #000000 !important; }
 
-/* Footer - gehra dark navy, safed text, orange accents (premium look) */
+/* Footer - dark navy, white text, orange accents */
 footer, .footer, .footer-section, .footer-area {
     background: linear-gradient(180deg, #101b33 0%, #0a1224 100%) !important;
     color: #cfd6e4 !important;
@@ -55,7 +55,7 @@ footer a:hover, .footer-section a:hover { color: #F4511E !important; opacity: 1 
 .footer-section .container { padding-left: 20px; padding-right: 20px; }
 .footer-cta { border-bottom: 1px solid rgba(255,255,255,0.12); padding-top: 26px !important; padding-bottom: 6px !important; }
 .footer-content { padding-top: 26px !important; padding-bottom: 10px !important; }
-/* Footer short rakho - lambe paragraph hata diye */
+/* Keep footer short - long paragraphs removed */
 .footer-content .row > div:first-child .footer-text,
 .footer-content .row > div:last-child .footer-text { display: none !important; }
 .subscribe-form { margin-top: 0 !important; }
@@ -97,7 +97,7 @@ footer a:hover, .footer-section a:hover { color: #F4511E !important; opacity: 1 
     padding: 18px 0;
 }
 .copyright-text p { margin: 0; font-size: 0.9rem; color: #9aa7c2 !important; text-align: center; }
-/* Footer aur short - kam unchai */
+/* Footer even shorter - less height */
 .footer-cta { padding-top: 18px !important; padding-bottom: 0 !important; }
 .footer-content { padding-top: 18px !important; padding-bottom: 2px !important; }
 .single-cta i { width: 42px !important; height: 42px !important; font-size: 1.05rem !important; }
@@ -107,7 +107,7 @@ footer a:hover, .footer-section a:hover { color: #F4511E !important; opacity: 1 
 .footer-widget-heading h3 { margin-bottom: 10px !important; }
 .subscribe-form input { padding-top: 10px !important; padding-bottom: 10px !important; }
 
-/* Contact page - heading form ke peeche na chhupe, WhatsApp button kone me */
+/* Contact page - heading clear of form, WhatsApp button in corner */
 .main-title { margin-bottom: 34px !important; line-height: 1.15 !important; }
 .contact-card { margin-top: 10px; }
 .whatsapp-btn {
@@ -116,7 +116,7 @@ footer a:hover, .footer-section a:hover { color: #F4511E !important; opacity: 1 
     background-color: #25D366 !important; color: #ffffff !important;
 }
 
-/* Mobile par footer set - columns ek ke neeche ek, saaf spacing */
+/* Mobile footer - columns stacked, clean spacing */
 @media (max-width: 767.98px) {
     .footer-section .footer-cta { padding-top: 16px !important; padding-bottom: 0 !important; }
     .footer-section .footer-content { padding-top: 14px !important; padding-bottom: 0 !important; }
@@ -141,7 +141,7 @@ footer a:hover, .footer-section a:hover { color: #F4511E !important; opacity: 1 
     .main-title { font-size: 2.4rem !important; }
 }
 
-/* Icons - FontAwesome font wapas (footer * wali Segoe UI setting icons ko tor rahi thi, khaali dabbe aa rahe thay) */
+/* Icons - FontAwesome font fix for footer */
 footer i.fa, footer i.fas, footer i.fa-solid,
 .footer-section i.fa, .footer-section i.fas, .footer-section i.fa-solid {
     font-family: "Font Awesome 6 Free" !important; font-weight: 900 !important;
@@ -154,10 +154,124 @@ footer i.fab, footer i.fa-brands,
 .footer-section i.fab, .footer-section i.fa-brands {
     font-family: "Font Awesome 6 Brands" !important; font-weight: 400 !important;
 }
-/* Poori site par bhi icons ka font pakka rakho (header/search/menu) */
+/* Keep icon font correct on whole site */
 i.fa, i.fas, i.fa-solid { font-family: "Font Awesome 6 Free"; font-weight: 900; }
 i.far, i.fa-regular { font-family: "Font Awesome 6 Free"; font-weight: 400; }
 i.fab, i.fa-brands { font-family: "Font Awesome 6 Brands"; font-weight: 400; }
 
-/* Header top bar - gol logo left, search center, cart/login icons right */
+/* Header top bar - round logo left, search center, cart/login icons right */
 .top-bar .logo img { border-radius: 50% !important; }
+
+/* ===== Modern look - round buttons, soft cards, smooth hover ===== */
+html { scroll-behavior: smooth; }
+body { font-family: 'Segoe UI', Arial, sans-serif; }
+::selection { background: #F4511E; color: #ffffff; }
+
+/* All buttons round (pill shape), no square buttons */
+.btn, .btn-red, .btn-buy-now, .btn-add-cart, .buy-btn, .shop-now-btn, .btn-submit,
+input[type="submit"], input[type="button"] {
+    border-radius: 50px !important;
+    padding: 10px 24px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+.btn:hover, .btn-red:hover, .btn-buy-now:hover, .btn-add-cart:hover,
+.buy-btn:hover, .shop-now-btn:hover, .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(244,81,30,0.35);
+}
+.btn:active, .btn-red:active, .btn-buy-now:active, .btn-add-cart:active {
+    transform: scale(0.97);
+    box-shadow: none;
+}
+/* Quantity + / - buttons fully round */
+.qty-btn {
+    border-radius: 50% !important;
+    width: 38px; height: 38px;
+    padding: 0 !important;
+}
+/* Search button stays joined with search input */
+.search-box button { border-radius: 0 25px 25px 0 !important; }
+.search-box button:hover { transform: none; box-shadow: none; }
+
+/* Cards soft and round, lift on hover */
+.card {
+    border-radius: 18px !important;
+    overflow: hidden;
+    border: none !important;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08) !important;
+    transition: all 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 32px rgba(0,0,0,0.15) !important;
+}
+
+/* Inputs round */
+.form-control, .form-select {
+    border-radius: 25px !important;
+    padding: 10px 18px;
+    transition: all 0.25s ease;
+}
+textarea.form-control { border-radius: 18px !important; }
+.form-control:focus, .form-select:focus {
+    border-color: #F4511E !important;
+    box-shadow: 0 0 0 4px rgba(244,81,30,0.15) !important;
+}
+
+/* Menu links pill hover */
+.navbar .nav-link {
+    border-radius: 25px;
+    margin: 4px 2px;
+    padding: 8px 16px !important;
+    transition: all 0.25s ease;
+}
+.navbar .nav-link:hover { background-color: #FFF0E8; }
+.navbar-toggler { border-radius: 12px !important; }
+
+/* Badges, dropdowns, modals, pagination round */
+.badge { border-radius: 20px !important; padding: 5px 12px; }
+.dropdown-menu {
+    border-radius: 16px !important;
+    border: none !important;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15) !important;
+    padding: 8px;
+}
+.dropdown-item { border-radius: 10px; }
+.modal-content { border-radius: 20px !important; border: none !important; }
+.pagination .page-link {
+    border-radius: 50% !important;
+    width: 42px; height: 42px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 3px;
+    border: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* Slider arrows round */
+.carousel-control-prev, .carousel-control-next {
+    width: 48px !important; height: 48px !important;
+    border-radius: 50% !important;
+    top: 50% !important;
+    transform: translateY(-50%);
+    opacity: 0.95;
+}
+.carousel-indicators [data-bs-target] {
+    width: 10px !important; height: 10px !important;
+    border-radius: 50% !important;
+}
+
+/* Footer social + subscribe round */
+.footer-social-icon a { border-radius: 50% !important; transition: all 0.25s ease; }
+.footer-social-icon a:hover { transform: translateY(-3px); }
+.single-cta i { border-radius: 50% !important; }
+.subscribe-form input { border-radius: 25px 0 0 25px !important; }
+.subscribe-form button { border-radius: 0 25px 25px 0 !important; }
+
+/* WhatsApp floating button round with shadow */
+.whatsapp-btn {
+    border-radius: 50% !important;
+    box-shadow: 0 8px 22px rgba(37,211,102,0.45) !important;
+    transition: all 0.25s ease;
+}
+.whatsapp-btn:hover { transform: translateY(-3px) scale(1.05); }
