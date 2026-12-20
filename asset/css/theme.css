@@ -618,3 +618,14 @@ footer a:hover, .footer-section a:hover { color: #F6A609 !important; }
     .features-strip { margin: 8px 12px 10px; }
     .features-strip .feature { justify-content: flex-start; }
 }
+
+/* Reference theme - remaining orange bits to golden/navy */
+.carousel-caption .btn { color: #071C47 !important; }
+.carousel-caption .btn:hover { color: #ffffff !important; }
+.navbar .nav-link { border-bottom-color: #F59E0B !important; }
+.carousel-indicators .active { background-color: #F59E0B !important; }
+.border-danger { border-color: #F59E0B !important; }
+footer, .footer, .footer-section, .footer-area { border-top: 3px solid #F59E0B !important; }
+.parallax h1, .parallax h2 { color: #ffffff !important; text-shadow: 0 3px 14px rgba(0,0,0,0.55); }
+.single-cta:hover i { color: #071C47 !important; }
+::-webkit-scrollbar-thumb:hover { background: #F59E0B; }
