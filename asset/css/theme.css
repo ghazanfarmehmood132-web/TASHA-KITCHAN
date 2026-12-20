@@ -158,3 +158,21 @@ footer i.fab, footer i.fa-brands,
 i.fa, i.fas, i.fa-solid { font-family: "Font Awesome 6 Free"; font-weight: 900; }
 i.far, i.fa-regular { font-family: "Font Awesome 6 Free"; font-weight: 400; }
 i.fab, i.fa-brands { font-family: "Font Awesome 6 Brands"; font-weight: 400; }
+
+/* Header top bar - sirf gol logo center me (search aur icons nahi) */
+.top-bar { padding: 8px 0 !important; }
+.top-bar .row { justify-content: center !important; }
+.top-bar .row > div:not(:has(.logo)) { display: none !important; }
+.top-bar .row > div:has(.logo) { width: 100% !important; text-align: center !important; }
+.top-bar .logo img {
+    width: 96px !important;
+    height: 96px !important;
+    max-height: 96px !important;
+    border-radius: 50% !important;
+    object-fit: contain !important;
+    display: block !important;
+    margin: 0 auto !important;
+}
+@media (max-width: 767px) {
+    .top-bar .logo img { width: 84px !important; height: 84px !important; max-height: 84px !important; }
+}
