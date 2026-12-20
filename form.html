@@ -19,7 +19,10 @@
   <style>
     /* Poora page - halka background, card center me */
     body{
-      background:#FFF3EC;
+      background:linear-gradient(rgba(10,42,107,0.55), rgba(0,0,0,0.55)), url('asset/images/kitchen-bg.webp');
+      background-size:cover;
+      background-position:center;
+      background-attachment:fixed;
       display:flex;
       justify-content:center;
       align-items:center;
@@ -148,6 +151,31 @@
     .msg.ok{ background:#e6f7e9; color:#1c7c35; display:block; }
     .msg.err{ background:#ffe9e9; color:#c62828; display:block; }
 
+    /* Ya phir wali line */
+    .or-line{
+      display:flex; align-items:center; gap:12px;
+      color:#999999; font-size:13px; margin:22px 0 15px;
+    }
+    .or-line::before, .or-line::after{
+      content:''; flex:1; height:1px; background:#e5e5e5;
+    }
+
+    /* Google / Facebook / X buttons */
+    .social-row{ display:flex; gap:10px; }
+    .social-btn{
+      flex:1; border-radius:25px; padding:10px 5px;
+      font-weight:700; font-size:14px; border:2px solid #eeeeee;
+      background:#ffffff; color:#333333;
+    }
+    .social-btn i{ margin-right:6px; font-size:16px; }
+    .social-btn.google i{ color:#EA4335; }
+    .social-btn.facebook{ background:#1877F2; border-color:#1877F2; color:#ffffff; }
+    .social-btn.xapp{ background:#000000; border-color:#000000; color:#ffffff; }
+    .social-btn:hover{ opacity:0.88; }
+
+    /* Gender / City select bhi input jesa lage */
+    .input-box select.form-control{ color:#555555; }
+
     /* Mobile par left panel chota ho jaye, sirf gol logo + naam */
     @media (max-width:767px){
       .left-side{ padding:22px 15px; }
@@ -236,6 +264,47 @@
               </div>
 
               <div class="input-box">
+                <i class="fa-solid fa-phone field-icon"></i>
+                <input type="tel" class="form-control" id="reg-phone" placeholder="Phone Number (03xx-xxxxxxx)" required>
+              </div>
+
+              <div class="row g-2">
+                <div class="col-6">
+                  <div class="input-box">
+                    <i class="fa-solid fa-cake-candles field-icon"></i>
+                    <input type="date" class="form-control" id="reg-dob" required>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="input-box">
+                    <i class="fa-solid fa-venus-mars field-icon"></i>
+                    <select class="form-control" id="reg-gender" required>
+                      <option value="">Gender</option>
+                      <option>Male</option>
+                      <option>Female</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="input-box">
+                <i class="fa-solid fa-city field-icon"></i>
+                <select class="form-control" id="reg-city" required>
+                  <option value="">City chuno</option>
+                  <option>Karachi</option>
+                  <option>Lahore</option>
+                  <option>Islamabad</option>
+                  <option>Rawalpindi</option>
+                  <option>Faisalabad</option>
+                  <option>Multan</option>
+                  <option>Peshawar</option>
+                  <option>Quetta</option>
+                  <option>Hyderabad</option>
+                  <option>Other</option>
+                </select>
+              </div>
+
+              <div class="input-box">
                 <i class="fa-solid fa-lock field-icon"></i>
                 <input type="password" class="form-control" id="reg-pass" placeholder="Password (kam se kam 6 letters)" required>
                 <button type="button" class="eye-btn" onclick="showPass('reg-pass', this)">
@@ -251,12 +320,34 @@
                 </button>
               </div>
 
+              <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="reg-terms" required>
+                <label class="form-check-label" for="reg-terms" style="font-size:13px;color:#666666;">
+                  Me KIVOZ ki Terms &amp; Conditions se agree karta/karti hoon
+                </label>
+              </div>
+
               <button type="submit" class="btn btn-custom">
                 Register <i class="fa-solid fa-user-plus"></i>
               </button>
             </form>
           </div>
 
+        </div>
+
+        <!-- Social Login -->
+        <div class="or-line">ya phir</div>
+        <div class="msg" id="social-msg"></div>
+        <div class="social-row">
+          <button type="button" class="social-btn google" onclick="socialLogin('Google')">
+            <i class="fa-brands fa-google"></i>Google
+          </button>
+          <button type="button" class="social-btn facebook" onclick="socialLogin('Facebook')">
+            <i class="fa-brands fa-facebook-f"></i>Facebook
+          </button>
+          <button type="button" class="social-btn xapp" onclick="socialLogin('X')">
+            <i class="fa-brands fa-x-twitter"></i>X
+          </button>
         </div>
 
       </div>
@@ -286,6 +377,11 @@
     box.className = 'msg ' + type;
   }
 
+  // Google / Facebook / X se login
+  function socialLogin(name) {
+    showMsg('social-msg', name + ' se login jald aa raha hai. Abhi email se login karo.', 'err');
+  }
+
   // Login button dabane par
   document.getElementById('login-form').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -302,6 +398,11 @@
   document.getElementById('register-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var name = document.getElementById('reg-name').value.trim();
+    var phone = document.getElementById('reg-phone').value.replace(/[^0-9]/g, '');
+    if (phone.length < 10) {
+      showMsg('register-msg', 'Sahi phone number likho, jese 03xx-xxxxxxx.', 'err');
+      return;
+    }
     var pass = document.getElementById('reg-pass').value;
     var pass2 = document.getElementById('reg-pass2').value;
     if (pass.length < 6) {
