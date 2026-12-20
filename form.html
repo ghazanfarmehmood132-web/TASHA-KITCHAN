@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Login & Register Form</title>
+  <title>Login &amp; Register - KIVOZ</title>
 
-    <link rel="icon" type="image/png" sizes="32x32" href="asset/images/kivoz-favicon-32.png?v=2">
-    <link rel="icon" type="image/png" sizes="512x512" href="asset/images/kivoz-favicon.png?v=2">
-    <link rel="icon" href="favicon.ico?v=2" sizes="any">
-    <link rel="apple-touch-icon" href="asset/images/apple-touch-icon.png?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="asset/images/kivoz-favicon-32.png?v=2">
+  <link rel="icon" type="image/png" sizes="512x512" href="asset/images/kivoz-favicon.png?v=2">
+  <link rel="icon" href="favicon.ico?v=2" sizes="any">
+  <link rel="apple-touch-icon" href="asset/images/apple-touch-icon.png?v=2">
+
   <!-- Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
@@ -16,153 +17,304 @@
   <link rel="stylesheet" href="asset/fontawesome/css/all.min.css"/>
 
   <style>
+    /* Poora page - halka background, card center me */
     body{
-      background:#0dcaf0;
+      background:#FFF3EC;
       display:flex;
       justify-content:center;
       align-items:center;
       min-height:100vh;
       font-family:sans-serif;
+      padding:20px 12px;
     }
 
+    /* Card - safed, gol kone, halki shadow */
     .main-box{
-      background:#f5f5f5;
-      border-radius:12px;
-      padding:40px;
+      background:#ffffff;
+      border-radius:20px;
       width:900px;
-      max-width:95%;
-      border: solid 8px #F4511E;
+      max-width:100%;
+      overflow:hidden;
+      box-shadow:0 15px 40px rgba(0,0,0,0.15);
     }
 
+    /* Left side - navy panel, gol logo + welcome text */
     .left-side{
+      background:#0A2A6B;
+      color:#ffffff;
       display:flex;
+      flex-direction:column;
       justify-content:center;
       align-items:center;
+      text-align:center;
+      padding:40px 25px;
       height:100%;
-      
     }
+    .left-side img{
+      width:170px;
+      height:170px;
+      border-radius:50%;
+      background:#ffffff;
+      margin-bottom:18px;
+    }
+    .left-side h2{ font-weight:700; margin-bottom:8px; }
+    .left-side p{ color:#dbe4ff; margin:0; }
 
-    .mail-icon{
-      font-size:140px;
+    /* Right side - form wala hissa */
+    .right-side{ padding:38px 35px; }
+
+    .back-link{
+      color:#0A2A6B;
+      font-weight:600;
+      text-decoration:none;
+      font-size:14px;
+    }
+    .back-link:hover{ color:#F4511E; }
+
+    /* Login / Register tabs */
+    .nav-pills{
+      background:#f1f1f1;
+      border-radius:30px;
+      padding:5px;
+    }
+    .nav-pills .nav-link{
+      border-radius:25px;
+      color:#333333;
+      font-weight:700;
+      padding:10px 0;
+      width:100%;
+    }
+    .nav-pills .nav-item{ flex:1; }
+    .nav-pills .nav-link.active{ background:#F4511E; color:#ffffff; }
+
+    .form-title{ color:#0A2A6B; font-weight:700; }
+    .form-text{ color:#777777; font-size:14px; }
+
+    /* Input ke andar left icon */
+    .input-box{ position:relative; margin-bottom:15px; }
+    .input-box i.field-icon{
+      position:absolute;
+      left:16px;
+      top:50%;
+      transform:translateY(-50%);
       color:#F4511E;
     }
-
-    .form-control{
-      border:none;
+    .input-box .form-control{
+      border:2px solid #eeeeee;
       border-radius:25px;
-      background:#e9e9e9;
-      padding:12px 18px;
-      margin-bottom:15px;
+      background:#fafafa;
+      padding:12px 45px 12px 45px;
     }
-
-    .form-control:focus{
+    .input-box .form-control:focus{
+      border-color:#F4511E;
+      background:#ffffff;
       box-shadow:none;
-      background:#e9e9e9;
     }
 
+    /* Password show/hide wala eye button */
+    .eye-btn{
+      position:absolute;
+      right:10px;
+      top:50%;
+      transform:translateY(-50%);
+      border:none;
+      background:none;
+      color:#999999;
+      padding:5px 8px;
+    }
+    .eye-btn:hover{ color:#F4511E; }
+
+    /* Orange button - poori width */
     .btn-custom{
       background:#F4511E;
       border:none;
       border-radius:25px;
-      padding:10px 30px;
-      color:white;
-      font-weight:600;
+      padding:12px 30px;
+      color:#ffffff;
+      font-weight:700;
+      width:100%;
     }
+    .btn-custom:hover{ background:#d84315; color:#ffffff; }
 
-    .btn-custom:hover{
-      background:#F4511E;
+    /* Success / error message */
+    .msg{
+      display:none;
+      border-radius:12px;
+      padding:10px 14px;
+      font-size:14px;
+      margin-bottom:15px;
+      text-align:center;
     }
+    .msg.ok{ background:#e6f7e9; color:#1c7c35; display:block; }
+    .msg.err{ background:#ffe9e9; color:#c62828; display:block; }
 
-    .nav-pills .nav-link{
-      border-radius:20px;
-      color:#000;
-      font-weight:600;
-    }
-
-    .nav-pills .nav-link.active{
-      background:#F4511E;
+    /* Mobile par left panel chota ho jaye, sirf gol logo + naam */
+    @media (max-width:767px){
+      .left-side{ padding:22px 15px; }
+      .left-side img{ width:95px; height:95px; margin-bottom:8px; }
+      .left-side h2{ font-size:22px; margin-bottom:2px; }
+      .left-side p{ font-size:13px; }
+      .right-side{ padding:25px 20px 30px; }
     }
   </style>
-    <link rel="stylesheet" href="asset/css/theme.css?v=4">
 </head>
-<body style="background-image: url(asset/images/background\ image.webp);">
+<body>
+
 <div class="main-box">
-  <div class="row align-items-center">
-    
-    
-    <!-- Left Side -->
-    <div class="col-md-6 left-side">
-      <!-- <i class="fa-regular fa-envelope mail-icon"></i> -->
-       <img src="asset/images/avatar.png" alt="Avatar" style="width:200px">
+  <div class="row g-0">
+
+    <!-- Left Side - gol logo + welcome -->
+    <div class="col-md-5">
+      <div class="left-side">
+        <img src="asset/images/kivoz-logo.png" alt="KIVOZ Logo">
+        <h2>Welcome to KIVOZ</h2>
+        <p>Kitchen appliances ki best shop.<br>Login karo aur shopping shuru karo.</p>
+      </div>
     </div>
 
-    <!-- Right Side -->
-    <div class="col-md-6">
+    <!-- Right Side - Login / Register form -->
+    <div class="col-md-7">
+      <div class="right-side">
 
-      <!-- Tabs -->
-      <ul class="nav nav-pills mb-4 justify-content-center" id="pills-tab">
-        <li class="nav-item">
-          <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#login">
-            Login
-          </button>
-        </li>
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
 
-        <li class="nav-item ms-2">
-          <button class="nav-link" data-bs-toggle="pill" data-bs-target="#register">
-            Register
-          </button>
-        </li>
-      </ul>
+        <!-- Tabs -->
+        <ul class="nav nav-pills mt-3 mb-4" id="pills-tab">
+          <li class="nav-item">
+            <button class="nav-link active" id="login-tab" data-bs-toggle="pill" data-bs-target="#login">Login</button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" id="register-tab" data-bs-toggle="pill" data-bs-target="#register">Register</button>
+          </li>
+        </ul>
 
-      <div class="tab-content">
+        <div class="tab-content">
 
-        <!-- Login Form -->
-        <div class="tab-pane fade show active" id="login">
+          <!-- Login Form -->
+          <div class="tab-pane fade show active" id="login">
+            <h3 class="form-title text-center">Login</h3>
+            <p class="form-text text-center mb-4">Apna email aur password likho</p>
 
-          <h3 class="text-center mb-4">Login</h3>
+            <div class="msg" id="login-msg"></div>
 
-          <input type="email" class="form-control" placeholder="Email" required>
+            <form id="login-form">
+              <div class="input-box">
+                <i class="fa-solid fa-envelope field-icon"></i>
+                <input type="email" class="form-control" id="login-email" placeholder="Email" required>
+              </div>
 
-          <input type="password" class="form-control" placeholder="Password" required>
+              <div class="input-box">
+                <i class="fa-solid fa-lock field-icon"></i>
+                <input type="password" class="form-control" id="login-pass" placeholder="Password" required>
+                <button type="button" class="eye-btn" onclick="showPass('login-pass', this)">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
 
-          <div class="text-center">
-            <button class="btn btn-custom">
-              Login <i class="fa-solid fa-arrow-right"></i>
-            </button>
+              <button type="submit" class="btn btn-custom">
+                Login <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </form>
           </div>
 
-        </div>
+          <!-- Register Form -->
+          <div class="tab-pane fade" id="register">
+            <h3 class="form-title text-center">Register</h3>
+            <p class="form-text text-center mb-4">Naya account banao, sirf 1 minute lagega</p>
 
-        <!-- Register Form -->
-        <div class="tab-pane fade" id="register">
+            <div class="msg" id="register-msg"></div>
 
-          <h3 class="text-center mb-4">Register</h3>
+            <form id="register-form">
+              <div class="input-box">
+                <i class="fa-solid fa-user field-icon"></i>
+                <input type="text" class="form-control" id="reg-name" placeholder="Full Name" required>
+              </div>
 
-          <input type="text" class="form-control" placeholder="Full Name" required>
+              <div class="input-box">
+                <i class="fa-solid fa-envelope field-icon"></i>
+                <input type="email" class="form-control" id="reg-email" placeholder="Email" required>
+              </div>
 
-          <input type="email" class="form-control" placeholder="Email" required>
+              <div class="input-box">
+                <i class="fa-solid fa-lock field-icon"></i>
+                <input type="password" class="form-control" id="reg-pass" placeholder="Password (kam se kam 6 letters)" required>
+                <button type="button" class="eye-btn" onclick="showPass('reg-pass', this)">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
 
-          <input type="password" class="form-control" placeholder="Password" required>
+              <div class="input-box">
+                <i class="fa-solid fa-lock field-icon"></i>
+                <input type="password" class="form-control" id="reg-pass2" placeholder="Confirm Password" required>
+                <button type="button" class="eye-btn" onclick="showPass('reg-pass2', this)">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
 
-          <input type="password" class="form-control" placeholder="Confirm Password" required>
-
-          <div class="text-center">
-            <button class="btn btn-custom">
-              Register <i class="fa-solid fa-user-plus"></i>
-            </button>
+              <button type="submit" class="btn btn-custom">
+                Register <i class="fa-solid fa-user-plus"></i>
+              </button>
+            </form>
           </div>
 
         </div>
 
       </div>
-
     </div>
 
   </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Password dikhao / chupao (eye button)
+  function showPass(id, btn) {
+    var input = document.getElementById(id);
+    if (input.type === 'password') {
+      input.type = 'text';
+      btn.innerHTML = '<i class="fa-solid fa-eye-slash"></i>';
+    } else {
+      input.type = 'password';
+      btn.innerHTML = '<i class="fa-solid fa-eye"></i>';
+    }
+  }
 
-<script src="asset/js/forms.js"></script>
+  // Message dikhao - ok = green, err = red
+  function showMsg(id, text, type) {
+    var box = document.getElementById(id);
+    box.textContent = text;
+    box.className = 'msg ' + type;
+  }
+
+  // Login button dabane par
+  document.getElementById('login-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var pass = document.getElementById('login-pass').value;
+    if (pass.length < 6) {
+      showMsg('login-msg', 'Password kam se kam 6 letters ka hona chahiye.', 'err');
+      return;
+    }
+    showMsg('login-msg', 'Login ho gaya! Welcome to KIVOZ.', 'ok');
+    setTimeout(function () { window.location.href = 'index.html'; }, 1200);
+  });
+
+  // Register button dabane par
+  document.getElementById('register-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('reg-name').value.trim();
+    var pass = document.getElementById('reg-pass').value;
+    var pass2 = document.getElementById('reg-pass2').value;
+    if (pass.length < 6) {
+      showMsg('register-msg', 'Password kam se kam 6 letters ka rakho.', 'err');
+      return;
+    }
+    if (pass !== pass2) {
+      showMsg('register-msg', 'Dono password ek jese nahi hain, dobara check karo.', 'err');
+      return;
+    }
+    showMsg('register-msg', 'Account ban gaya, ' + name + '! Ab login karo.', 'ok');
+    setTimeout(function () { document.getElementById('login-tab').click(); }, 1500);
+  });
+</script>
 </body>
 </html>
