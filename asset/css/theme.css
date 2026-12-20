@@ -347,3 +347,38 @@ textarea.form-control { border-radius: 18px !important; }
 .sidebar::-webkit-scrollbar { width: 5px; }
 .sidebar::-webkit-scrollbar-thumb { background: #dddddd; border-radius: 10px; }
 .sidebar::-webkit-scrollbar-track { background: transparent; }
+
+/* ===== Responsive fix - same look on mobile, tablet, desktop ===== */
+@media (max-width: 991.98px) {
+    /* Top bar one line: logo, search, icons */
+    .top-bar .row { display: flex !important; flex-wrap: wrap; align-items: center; row-gap: 8px; }
+    .top-bar .row > div:nth-child(1) { width: auto !important; flex: 0 0 auto; }
+    .top-bar .row > div:nth-child(2) { width: auto !important; flex: 1 1 auto; min-width: 180px; }
+    .top-bar .row > div:nth-child(3) { width: auto !important; flex: 0 0 auto; display: block !important; }
+    .top-bar .logo img { width: 72px !important; height: 72px !important; max-height: 72px !important; }
+    .search-box { margin: 0 !important; }
+
+    /* Categories chips on tablet and mobile */
+    .sidebar { text-align: center; margin-bottom: 18px; height: auto !important; }
+    .sidebar li { display: inline-block; border-bottom: none !important; margin: 3px 2px; }
+    .sidebar li a {
+        display: inline-block; background: #f4f4f4; border-radius: 50px;
+        padding: 8px 15px; font-size: 14px; font-weight: 600;
+    }
+    .sidebar li a:hover { background: #F4511E; color: #ffffff !important; padding-left: 15px; }
+}
+
+@media (max-width: 767.98px) {
+    /* Mobile top bar: logo center, search + icons below in one line */
+    .top-bar .row > div:nth-child(1) { flex: 1 1 100%; text-align: center !important; }
+    .top-bar .logo img { margin: 0 auto !important; width: 80px !important; height: 80px !important; max-height: 80px !important; }
+    .top-bar .row > div:nth-child(2) { flex: 1 1 auto; min-width: 0; }
+    .top-bar .row > div:nth-child(3) { padding-left: 10px; }
+
+    /* Product cards: 2 per row on mobile */
+    #galary > .col-md-4 { width: 50% !important; float: none; padding: 5px; }
+    #galary .card { padding: 10px !important; height: 100%; }
+    #galary .card h6 { font-size: 13px; min-height: 32px; }
+    #galary .card .price { font-size: 14px; }
+    #galary .card .btn { padding: 8px 6px; font-size: 12px; }
+}
