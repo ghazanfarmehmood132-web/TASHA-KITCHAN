@@ -1,5 +1,5 @@
 <?php
-// User login check karo
+// Check user login
 header('Content-Type: application/json');
 session_start();
 require '../config.php';
@@ -17,5 +17,5 @@ if ($user && password_verify($password, $user['password'])) {
     echo json_encode(['message' => 'Welcome, ' . $user['name'] . '!']);
 } else {
     http_response_code(401);
-    echo json_encode(['message' => 'Email ya password ghalat hai.']);
+    echo json_encode(['message' => 'Wrong email or password.']);
 }

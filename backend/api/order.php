@@ -1,5 +1,5 @@
 <?php
-// Cart ka order database me save karo (orders + order_items tables)
+// Save cart order in database (orders + order_items tables)
 header('Content-Type: application/json');
 require '../config.php';
 
@@ -28,4 +28,4 @@ foreach ($cart as $item) {
     $itemStmt->execute([$orderId, $item['name'], (int)$item['price'], (int)$item['qty']]);
 }
 
-echo json_encode(['message' => 'Order mil gaya. Order number: ' . $orderId . '. Shukriya!']);
+echo json_encode(['message' => 'Order received. Order number: ' . $orderId . '. Thank you!']);

@@ -5,7 +5,7 @@ require 'header.php';
 if (isset($_GET['delete'])) {
     $stmt = $pdo->prepare("DELETE FROM messages WHERE id = ?");
     $stmt->execute([(int) $_GET['delete']]);
-    echo '<div class="alert alert-success">Message delete ho gaya.</div>';
+    echo '<div class="alert alert-success">Message deleted.</div>';
 }
 
 $messages = $pdo->query("SELECT * FROM messages ORDER BY id DESC")->fetchAll(PDO::FETCH_ASSOC);
@@ -28,5 +28,5 @@ $messages = $pdo->query("SELECT * FROM messages ORDER BY id DESC")->fetchAll(PDO
   <?php endforeach; ?>
 </table>
 </div>
-<?php if (!$messages): ?><p>Abhi koi message nahi aaya.</p><?php endif; ?>
+<?php if (!$messages): ?><p>No messages yet.</p><?php endif; ?>
 <?php require 'footer.php'; ?>

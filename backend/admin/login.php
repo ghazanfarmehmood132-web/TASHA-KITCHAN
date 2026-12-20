@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         header('Location: index.php');
         exit;
     } else {
-        $error = 'Email ya password ghalat hai.';
+        $error = 'Wrong email or password.';
     }
 }
 ?>

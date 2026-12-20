@@ -79,5 +79,5 @@ $orders = $pdo->query("SELECT * FROM orders ORDER BY id DESC")->fetchAll(PDO::FE
   <?php endforeach; ?>
 </table>
 </div>
-<?php if (!$orders): ?><p>Abhi koi order nahi aaya.</p><?php endif; ?>
+<?php if (!$orders): ?><p>No orders yet.</p><?php endif; ?>
 <?php require 'footer.php'; ?>

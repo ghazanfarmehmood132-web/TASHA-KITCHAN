@@ -23,7 +23,7 @@
 <!-- Login screen -->
 <div id="login-box" class="container py-5" style="max-width:420px">
   <h2 class="mb-4 text-center">KIVOZ<br>Admin Login</h2>
-  <div id="login-error" class="alert alert-danger" style="display:none">Username ya password ghalat hai.</div>
+  <div id="login-error" class="alert alert-danger" style="display:none">Wrong username or password.</div>
   <form id="login-form">
     <div class="mb-3"><label class="form-label">Username</label>
       <input id="login-user" class="form-control" required></div>
@@ -31,7 +31,7 @@
       <input id="login-pass" type="password" class="form-control" required></div>
     <button class="btn btn-dark w-100" type="submit">Login</button>
   </form>
-  <p class="text-muted small mt-3 text-center">Ye demo admin hai. Asal database wala admin PHP hosting par chalega.</p>
+  <p class="text-muted small mt-3 text-center">This is a demo admin. The real database admin will run on PHP hosting.</p>
 </div>
 
 <!-- Admin panel (login ke baad) -->
@@ -43,7 +43,7 @@
     </div>
   </nav>
   <div class="container py-4">
-    <div class="alert alert-warning py-2 small">Ye <b>demo admin</b> hai — data is browser me save hota hai. Asal database wala admin PHP hosting (ProFreeHost / InfinityFree / XAMPP) par chalega.</div>
+    <div class="alert alert-warning py-2 small">This is a <b>demo admin</b> — data is saved in this browser. The real database admin will run on PHP hosting (ProFreeHost / InfinityFree / XAMPP).</div>
 
     <div class="row g-3 mb-4">
       <div class="col-6 col-md-3"><div class="stat-card"><h3 id="count-products">0</h3><p class="mb-0">Products</p></div></div>
@@ -60,7 +60,7 @@
     </ul>
 
     <div id="tab-products">
-      <input id="search" class="form-control mb-3" placeholder="Product search karo..." oninput="renderProducts()">
+      <input id="search" class="form-control mb-3" placeholder="Search product..." oninput="renderProducts()">
       <div class="table-responsive"><table class="table table-striped align-middle bg-white">
         <thead><tr><th>Image</th><th>Naam</th><th>Category</th><th>Price</th><th>Page</th></tr></thead>
         <tbody id="products-body"></tbody>
@@ -116,14 +116,14 @@ function renderProducts(){
       + '<td>Rs. '+p.price.toLocaleString()+'</td>'
       + '<td><a href="'+esc(p.page)+'" target="_blank">Detail</a></td></tr>';
   });
-  document.getElementById('products-body').innerHTML = html || '<tr><td colspan="5">Koi product nahi mila.</td></tr>';
+  document.getElementById('products-body').innerHTML = html || '<tr><td colspan="5">No product found.</td></tr>';
 }
 
 function renderOrders(){
   var orders = JSON.parse(localStorage.getItem('kivoz_orders') || '[]');
   document.getElementById('count-orders').innerText = orders.length;
   if (!orders.length) {
-    document.getElementById('orders-list').innerHTML = '<p>Abhi koi order nahi aaya. Jab koi is browser se order karega, yahan nazar aayega.</p>';
+    document.getElementById('orders-list').innerHTML = '<p>No orders yet. When someone orders from this browser, it will show here.</p>';
     return;
   }
   var html = '';
@@ -141,11 +141,11 @@ function renderAll(){
   document.getElementById('count-products').innerText = PRODUCTS.length;
   renderProducts();
   renderOrders();
-  // Demo me users/messages database se aate hain, is liye yahan khaali hain
+  // In demo, users/messages come from database, so empty here
   document.getElementById('count-users').innerText = 0;
   document.getElementById('count-messages').innerText = 0;
-  document.getElementById('users-list').innerHTML = '<p>Users asal database me save hote hain. PHP hosting par asal admin me yahan saare registered users nazar aayenge.</p>';
-  document.getElementById('messages-list').innerHTML = '<p>Contact/feedback messages asal database me save hote hain. PHP hosting par asal admin me yahan saare messages nazar aayenge.</p>';
+  document.getElementById('users-list').innerHTML = '<p>Users are saved in the real database. On PHP hosting, all registered users will show here in the real admin.</p>';
+  document.getElementById('messages-list').innerHTML = '<p>Contact/feedback messages are saved in the real database. On PHP hosting, all messages will show here in the real admin.</p>';
 }
 </script>
 </body>

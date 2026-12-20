@@ -1,5 +1,5 @@
-// KIVOZ - cart ka simple system (browser ke localStorage me save hota hai)
-// Backend database ke saath order bhejna cart.html se hota hai.
+// KIVOZ - simple cart system (saved in browser localStorage)
+// Orders are sent to backend database from cart.html.
 
 function getCart() {
   return JSON.parse(localStorage.getItem('kivoz_cart') || '[]');
@@ -30,7 +30,7 @@ function addToCart(goToCart) {
   if (found) { found.qty += p.qty; } else { cart.push(p); }
   saveCart(cart);
   if (goToCart) { location.href = 'cart.html'; }
-  else { alert(p.name + ' cart me add ho gaya.'); }
+  else { alert(p.name + ' added to cart.'); }
 }
 
 document.addEventListener('DOMContentLoaded', function () {

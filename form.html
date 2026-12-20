@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="asset/fontawesome/css/all.min.css"/>
 
   <style>
-    /* Poora page - halka background, card center me */
+    /* Full page - kitchen background, card in center */
     body{
       background:linear-gradient(rgba(10,42,107,0.55), rgba(0,0,0,0.55)), url('asset/images/kitchen-bg.webp');
       background-size:cover;
@@ -31,7 +31,7 @@
       padding:20px 12px;
     }
 
-    /* Card - safed, gol kone, halki shadow */
+    /* Card - white, round corners, light shadow */
     .main-box{
       background:#ffffff;
       border-radius:20px;
@@ -41,7 +41,7 @@
       box-shadow:0 15px 40px rgba(0,0,0,0.15);
     }
 
-    /* Left side - navy panel, gol logo + welcome text */
+    /* Left side - navy panel, round logo + welcome text */
     .left-side{
       background:#0A2A6B;
       color:#ffffff;
@@ -63,7 +63,7 @@
     .left-side h2{ font-weight:700; margin-bottom:8px; }
     .left-side p{ color:#dbe4ff; margin:0; }
 
-    /* Right side - form wala hissa */
+    /* Right side - form area */
     .right-side{ padding:38px 35px; }
 
     .back-link{
@@ -93,7 +93,7 @@
     .form-title{ color:#0A2A6B; font-weight:700; }
     .form-text{ color:#777777; font-size:14px; }
 
-    /* Input ke andar left icon */
+    /* Icon inside input, on the left */
     .input-box{ position:relative; margin-bottom:15px; }
     .input-box i.field-icon{
       position:absolute;
@@ -114,7 +114,7 @@
       box-shadow:none;
     }
 
-    /* Password show/hide wala eye button */
+    /* Eye button to show/hide password */
     .eye-btn{
       position:absolute;
       right:10px;
@@ -127,7 +127,7 @@
     }
     .eye-btn:hover{ color:#F4511E; }
 
-    /* Orange button - poori width */
+    /* Orange button - full width */
     .btn-custom{
       background:#F4511E;
       border:none;
@@ -151,7 +151,7 @@
     .msg.ok{ background:#e6f7e9; color:#1c7c35; display:block; }
     .msg.err{ background:#ffe9e9; color:#c62828; display:block; }
 
-    /* Ya phir wali line */
+    /* Or divider line */
     .or-line{
       display:flex; align-items:center; gap:12px;
       color:#999999; font-size:13px; margin:22px 0 15px;
@@ -173,10 +173,10 @@
     .social-btn.xapp{ background:#000000; border-color:#000000; color:#ffffff; }
     .social-btn:hover{ opacity:0.88; }
 
-    /* Gender / City select bhi input jesa lage */
+    /* Gender / City select looks like input */
     .input-box select.form-control{ color:#555555; }
 
-    /* Mobile par left panel chota ho jaye, sirf gol logo + naam */
+    /* On mobile, left panel becomes small */
     @media (max-width:767px){
       .left-side{ padding:22px 15px; }
       .left-side img{ width:95px; height:95px; margin-bottom:8px; }
@@ -191,12 +191,12 @@
 <div class="main-box">
   <div class="row g-0">
 
-    <!-- Left Side - gol logo + welcome -->
+    <!-- Left Side - round logo + welcome -->
     <div class="col-md-5">
       <div class="left-side">
         <img src="asset/images/kivoz-logo.png" alt="KIVOZ Logo">
         <h2>Welcome to KIVOZ</h2>
-        <p>Kitchen appliances ki best shop.<br>Login karo aur shopping shuru karo.</p>
+        <p>The best shop for kitchen appliances.<br>Login and start shopping.</p>
       </div>
     </div>
 
@@ -221,7 +221,7 @@
           <!-- Login Form -->
           <div class="tab-pane fade show active" id="login">
             <h3 class="form-title text-center">Login</h3>
-            <p class="form-text text-center mb-4">Apna email aur password likho</p>
+            <p class="form-text text-center mb-4">Enter your email and password</p>
 
             <div class="msg" id="login-msg"></div>
 
@@ -248,7 +248,7 @@
           <!-- Register Form -->
           <div class="tab-pane fade" id="register">
             <h3 class="form-title text-center">Register</h3>
-            <p class="form-text text-center mb-4">Naya account banao, sirf 1 minute lagega</p>
+            <p class="form-text text-center mb-4">Create a new account, it takes only 1 minute</p>
 
             <div class="msg" id="register-msg"></div>
 
@@ -290,7 +290,7 @@
               <div class="input-box">
                 <i class="fa-solid fa-city field-icon"></i>
                 <select class="form-control" id="reg-city" required>
-                  <option value="">City chuno</option>
+                  <option value="">Select city</option>
                   <option>Karachi</option>
                   <option>Lahore</option>
                   <option>Islamabad</option>
@@ -306,7 +306,7 @@
 
               <div class="input-box">
                 <i class="fa-solid fa-lock field-icon"></i>
-                <input type="password" class="form-control" id="reg-pass" placeholder="Password (kam se kam 6 letters)" required>
+                <input type="password" class="form-control" id="reg-pass" placeholder="Password (at least 6 characters)" required>
                 <button type="button" class="eye-btn" onclick="showPass('reg-pass', this)">
                   <i class="fa-solid fa-eye"></i>
                 </button>
@@ -323,7 +323,7 @@
               <div class="form-check mb-3">
                 <input class="form-check-input" type="checkbox" id="reg-terms" required>
                 <label class="form-check-label" for="reg-terms" style="font-size:13px;color:#666666;">
-                  Me KIVOZ ki Terms &amp; Conditions se agree karta/karti hoon
+                  I agree to the KIVOZ Terms &amp; Conditions
                 </label>
               </div>
 
@@ -336,7 +336,7 @@
         </div>
 
         <!-- Social Login -->
-        <div class="or-line">ya phir</div>
+        <div class="or-line">or</div>
         <div class="msg" id="social-msg"></div>
         <div class="social-row">
           <button type="button" class="social-btn google" onclick="socialLogin('Google')">
@@ -358,7 +358,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-  // Password dikhao / chupao (eye button)
+  // Show / hide password (eye button)
   function showPass(id, btn) {
     var input = document.getElementById(id);
     if (input.type === 'password') {
@@ -370,50 +370,50 @@
     }
   }
 
-  // Message dikhao - ok = green, err = red
+  // Show message - ok = green, err = red
   function showMsg(id, text, type) {
     var box = document.getElementById(id);
     box.textContent = text;
     box.className = 'msg ' + type;
   }
 
-  // Google / Facebook / X se login
+  // Login with Google / Facebook / X
   function socialLogin(name) {
-    showMsg('social-msg', name + ' se login jald aa raha hai. Abhi email se login karo.', 'err');
+    showMsg('social-msg', 'Login with ' + name + ' is coming soon. Please login with email for now.', 'err');
   }
 
-  // Login button dabane par
+  // When Login button is pressed
   document.getElementById('login-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var pass = document.getElementById('login-pass').value;
     if (pass.length < 6) {
-      showMsg('login-msg', 'Password kam se kam 6 letters ka hona chahiye.', 'err');
+      showMsg('login-msg', 'Password must be at least 6 characters.', 'err');
       return;
     }
-    showMsg('login-msg', 'Login ho gaya! Welcome to KIVOZ.', 'ok');
+    showMsg('login-msg', 'Login successful! Welcome to KIVOZ.', 'ok');
     setTimeout(function () { window.location.href = 'index.html'; }, 1200);
   });
 
-  // Register button dabane par
+  // When Register button is pressed
   document.getElementById('register-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var name = document.getElementById('reg-name').value.trim();
     var phone = document.getElementById('reg-phone').value.replace(/[^0-9]/g, '');
     if (phone.length < 10) {
-      showMsg('register-msg', 'Sahi phone number likho, jese 03xx-xxxxxxx.', 'err');
+      showMsg('register-msg', 'Enter a valid phone number, e.g. 03xx-xxxxxxx.', 'err');
       return;
     }
     var pass = document.getElementById('reg-pass').value;
     var pass2 = document.getElementById('reg-pass2').value;
     if (pass.length < 6) {
-      showMsg('register-msg', 'Password kam se kam 6 letters ka rakho.', 'err');
+      showMsg('register-msg', 'Password must be at least 6 characters.', 'err');
       return;
     }
     if (pass !== pass2) {
-      showMsg('register-msg', 'Dono password ek jese nahi hain, dobara check karo.', 'err');
+      showMsg('register-msg', 'Both passwords do not match, please check again.', 'err');
       return;
     }
-    showMsg('register-msg', 'Account ban gaya, ' + name + '! Ab login karo.', 'ok');
+    showMsg('register-msg', 'Account created, ' + name + '! Now login.', 'ok');
     setTimeout(function () { document.getElementById('login-tab').click(); }, 1500);
   });
 </script>

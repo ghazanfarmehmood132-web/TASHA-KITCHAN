@@ -34,7 +34,7 @@
 function getCart(){return JSON.parse(localStorage.getItem('kivoz_cart')||'[]');}
 function render(){
   var cart=getCart(), html='', total=0;
-  if(!cart.length){ html='<p>Cart khaali hai. <a href="shop.html">Shop par jayein</a></p>'; }
+  if(!cart.length){ html='<p>Your cart is empty. <a href="shop.html">Go to Shop</a></p>'; }
   cart.forEach(function(i,idx){
     total+=i.price*i.qty;
     html+='<div class="d-flex justify-content-between border p-3 mb-2"><span>'+i.name+' x '+i.qty+'</span>'+
@@ -47,13 +47,13 @@ function render(){
 function removeItem(idx){var c=getCart();c.splice(idx,1);localStorage.setItem('kivoz_cart',JSON.stringify(c));render();}
 render();
 
-// Order backend database ko bhejo (PHP hosting par chalega)
+// Send order to backend database (runs on PHP hosting)
 document.getElementById('order-form').addEventListener('submit',function(e){
   e.preventDefault();
   var cart=getCart();
-  if(!cart.length){alert('Cart khaali hai');return;}
+  if(!cart.length){alert('Your cart is empty');return;}
   var fd=new FormData(e.target);
-  // Order is browser me bhi save karo taake demo admin me nazar aaye
+  // Also save order in this browser so it shows in demo admin
   var orders=JSON.parse(localStorage.getItem('kivoz_orders')||'[]');
   orders.push({name:fd.get('name'),phone:fd.get('phone'),address:fd.get('address'),items:cart,total:cart.reduce(function(s,i){return s+i.price*i.qty;},0),status:'pending',date:new Date().toLocaleString()});
   localStorage.setItem('kivoz_orders',JSON.stringify(orders));
@@ -61,17 +61,17 @@ document.getElementById('order-form').addEventListener('submit',function(e){
   fetch('backend/api/order.php',{method:'POST',body:fd})
     .then(function(r){return r.json();})
     .then(function(d){
-      document.getElementById('order-msg').innerText=d.message||'Order mil gaya. Shukriya!';
+      document.getElementById('order-msg').innerText=d.message||'Order received. Thank you!';
       localStorage.removeItem('kivoz_cart'); render();
     })
     .catch(function(){
-      // Agar backend live nahi hai to WhatsApp par order bhej do
+      // If backend is not live, send order on WhatsApp
       var lines=cart.map(function(i){return i.name+' x '+i.qty+' = Rs. '+(i.price*i.qty);});
-      var text='Assalam o Alaikum, mujhe order karna hai:%0A'+encodeURIComponent(lines.join('\n'))+
+      var text='Hello, I want to place an order:%0A'+encodeURIComponent(lines.join('\n'))+
         '%0AName: '+encodeURIComponent(fd.get('name'))+'%0APhone: '+encodeURIComponent(fd.get('phone'))+
         '%0AAddress: '+encodeURIComponent(fd.get('address'));
       document.getElementById('order-msg').innerHTML=
-        'Online order system jald aa raha hai. Order WhatsApp par bhejne ke liye <a href="https://wa.me/923188974698?text='+text+'" target="_blank">yahan click karein</a>.';
+        'Online ordering is coming soon. To send your order on WhatsApp, <a href="https://wa.me/923188974698?text='+text+'" target="_blank">click here</a>.';
     });
 });
 </script>

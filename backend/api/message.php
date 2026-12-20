@@ -1,5 +1,5 @@
 <?php
-// Contact / feedback message database me save karo
+// Save contact / feedback message in database
 header('Content-Type: application/json');
 require '../config.php';
 
@@ -16,4 +16,4 @@ if ($message === '') {
 
 $stmt = $pdo->prepare("INSERT INTO messages (name, email, message, type) VALUES (?, ?, ?, ?)");
 $stmt->execute([$name, $email, $message, $type]);
-echo json_encode(['message' => 'Message mil gaya. Shukriya!']);
+echo json_encode(['message' => 'Message received. Thank you!']);

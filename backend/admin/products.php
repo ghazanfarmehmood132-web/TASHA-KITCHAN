@@ -8,7 +8,7 @@ $message = '';
 if (isset($_GET['delete'])) {
     $stmt = $pdo->prepare("DELETE FROM products WHERE id = ?");
     $stmt->execute([(int) $_GET['delete']]);
-    $message = 'Product delete ho gaya.';
+    $message = 'Product deleted.';
 }
 
 // --- Add / Edit form submit ---
@@ -24,11 +24,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($id > 0) {
             $stmt = $pdo->prepare("UPDATE products SET name=?, category=?, price=?, image=?, detail_page=? WHERE id=?");
             $stmt->execute([$name, $category, $price, $image, $detail_page, $id]);
-            $message = 'Product update ho gaya.';
+            $message = 'Product updated.';
         } else {
             $stmt = $pdo->prepare("INSERT INTO products (name, category, price, image, detail_page) VALUES (?, ?, ?, ?, ?)");
             $stmt->execute([$name, $category, $price, $image, $detail_page]);
-            $message = 'Naya product add ho gaya.';
+            $message = 'New product added.';
         }
     } else {
         $message = 'Naam aur sahi price lazmi hai.';

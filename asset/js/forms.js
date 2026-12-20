@@ -1,4 +1,4 @@
-// Contact / Feedback / Login / Register forms ko backend database se jodo
+// Connect Contact / Feedback / Login / Register forms to backend database
 document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('form').forEach(function (form) {
     form.addEventListener('submit', function (e) {
@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', function () {
       fetch(url, { method: 'POST', body: data })
         .then(function (r) { return r.json(); })
         .then(function (d) { alert(d.message); })
-        .catch(function () { alert('Shukriya! Aap ka message mil gaya. Hum jald rabta karein ge.'); });
+        .catch(function () { alert('Thank you! Your message has been received. We will contact you soon.'); });
     });
   });
 });

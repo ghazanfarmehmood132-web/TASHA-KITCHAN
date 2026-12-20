@@ -1,5 +1,5 @@
 <?php
-// Naya user register karo (password hash karke save hota hai)
+// Register new user (password saved as hash)
 header('Content-Type: application/json');
 require '../config.php';
 
@@ -16,7 +16,7 @@ if ($name === '' || $email === '' || $password === '') {
 try {
     $stmt = $pdo->prepare("INSERT INTO users (name, email, password) VALUES (?, ?, ?)");
     $stmt->execute([$name, $email, password_hash($password, PASSWORD_DEFAULT)]);
-    echo json_encode(['message' => 'Registration ho gayi. Ab login karein.']);
+    echo json_encode(['message' => 'Registration successful. Now login.']);
 } catch (PDOException $e) {
     http_response_code(400);
     echo json_encode(['message' => 'Ye email pehle se registered hai.']);
