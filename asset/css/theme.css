@@ -887,3 +887,63 @@ h1, h2, h3, h4 { color: #071C47; }
 .best-card .stars { color: #F6A609; font-size: 13px; letter-spacing: 2px; }
 .best-card .price { color: #E65100; font-weight: 800; margin: 6px 0 12px; }
 .pay-badges span { color: #071C47 !important; }
+
+/* ===== Colors back to original orange/black (layout stays) ===== */
+.top-strip { background: #111111; }
+.top-strip b, .top-strip .fa-truck-fast { color: #F4511E; }
+.brand-text { color: #111111; }
+.brand-text small { color: #F4511E; }
+.main-nav .nav-link { color: #111111 !important; }
+.main-nav .nav-link:hover { background: #FFF1E8; color: #F4511E !important; }
+.main-nav .nav-link.active-pill { background: #F4511E; color: #ffffff !important; }
+.header-search button { background: #F4511E !important; color: #ffffff !important; }
+.header-search input:focus { border-color: #F4511E !important; }
+.tool-icon { color: #111111; }
+.tool-icon:hover { color: #F4511E; }
+.btn-danger, .btn-primary, .btn-red, .btn-buy-now, .buy-btn, .shop-now-btn, .btn-submit, .btn-custom {
+    background: #F4511E !important; border-color: #F4511E !important; color: #ffffff !important;
+}
+.btn-danger:hover, .btn-primary:hover, .btn-red:hover, .btn-buy-now:hover,
+.buy-btn:hover, .shop-now-btn:hover, .btn-submit:hover, .btn-custom:hover {
+    background: #111111 !important; border-color: #111111 !important; color: #ffffff !important;
+}
+.btn-add-cart { background: #111111 !important; color: #ffffff !important; }
+.btn-add-cart:hover { background: #F4511E !important; color: #ffffff !important; }
+.badge-new, .badge-popular, .badge-sale, .bg-danger, .badge.bg-danger {
+    background: #F4511E !important; color: #ffffff !important;
+}
+.sidebar h5 { background: #F4511E !important; color: #ffffff !important; }
+.sidebar li a:hover { background: #FFF1E8; color: #F4511E !important; }
+.features-strip .feature i { color: #F4511E; }
+.features-strip .feature b { color: #111111; }
+.shop-cats-head h2 { color: #111111; border-bottom-color: #F4511E; }
+.shop-cats-head a { color: #F4511E; }
+.cat-card span { color: #111111; }
+.offer-banner { background: #111111; }
+.offer-badge { background: #F4511E; color: #ffffff; }
+.newsletter-band { background: #111111; }
+.newsletter-band .nl-icon { color: #F4511E; }
+.newsletter-band button { background: #F4511E; color: #ffffff; }
+.main-footer { background: #111111; border-top: 3px solid #F4511E; }
+.footer-contact i { color: #F4511E; }
+.footer-heading { border-bottom-color: #F4511E; }
+.footer-links a:hover { color: #F4511E; }
+.footer-socials a:hover { background: #F4511E; color: #ffffff; }
+h1, h2, h3, h4 { color: #111111; }
+.border-danger { border-color: #F4511E !important; }
+.carousel-indicators .active { background-color: #F4511E !important; }
+.form-control:focus, .form-select:focus { border-color: #F4511E !important; box-shadow: 0 0 0 4px rgba(244,81,30,0.18) !important; }
+.hero-ref { background: linear-gradient(105deg,#FFF4EC 0%,#FDFDFD 45%,#F5F5F5 100%); }
+.hero-ref-text .hero-small { color: #111111; }
+.hero-ref-text .hero-small span { color: #F4511E; }
+.hero-ref-text h1 { color: #111111; }
+.hero-ref-text h1 span { color: #F4511E; }
+.premium-badge {
+    background: radial-gradient(circle at 35% 30%,#FF8A50,#F4511E 65%,#D84315);
+    color: #ffffff;
+    border-color: rgba(255,255,255,0.6);
+}
+.best-card h6 { color: #111111; }
+.best-card .stars { color: #F4511E; }
+.pay-badges span { color: #111111 !important; }
+.price, .product-price { color: #F4511E !important; }
