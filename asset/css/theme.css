@@ -382,3 +382,38 @@ textarea.form-control { border-radius: 18px !important; }
     #galary .card .price { font-size: 14px; }
     #galary .card .btn { padding: 8px 6px; font-size: 12px; }
 }
+
+/* ===== Contact page fix ===== */
+.contact-section { padding: 45px 0 !important; }
+.main-title {
+    color: #ffffff !important;
+    font-family: 'Segoe UI', Arial, sans-serif !important;
+    font-weight: 800 !important;
+    font-size: clamp(2rem, 6vw, 3.2rem) !important;
+    text-align: center;
+    margin: 0 0 22px 0 !important;
+    text-shadow: 0 3px 14px rgba(0,0,0,0.55);
+    letter-spacing: 2px;
+}
+.decorative-star { display: none !important; }
+.contact-card {
+    background-color: #ffffff !important;
+    border-radius: 22px !important;
+    padding: 35px !important;
+    margin-top: 0 !important;
+}
+.contact-card .form-label { font-weight: 600; color: #0A2A6B; margin-bottom: 6px; }
+.contact-card .row { margin-bottom: 14px; }
+.btn-submit {
+    position: static !important;
+    width: 100%;
+    margin-top: 6px;
+    padding: 13px 30px !important;
+    border-radius: 50px !important;
+    border: none !important;
+    font-weight: 700;
+}
+@media (max-width: 767.98px) {
+    .contact-card { padding: 24px 18px !important; }
+    .contact-section { padding: 30px 0 !important; }
+}
