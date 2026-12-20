@@ -531,3 +531,7 @@ footer, .footer-section { margin-top: 60px; }
     #galary .card .price { font-size: 13px; }
     #galary .card .btn { font-size: 11px; padding: 7px 4px; }
 }
+
+/* Card badge (New/Popular) always above image, even on hover zoom */
+.card .badge, .badge-new, .badge-popular, .badge-sale { z-index: 5 !important; }
+.card img { position: relative; z-index: 1; }
