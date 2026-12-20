@@ -866,3 +866,7 @@ h1, h2, h3, h4 { color: #071C47; }
     .hero-ref-products .hp3 { height: 150px; }
     .hero-ref-products .hp4 { display: none; }
 }
+
+/* Header white, menu box transparent */
+.main-header { background: #ffffff !important; }
+.main-header .navbar, .main-nav { background: transparent !important; box-shadow: none !important; }
