@@ -983,8 +983,8 @@ h1, h2, h3, h4 { color: #111111; }
 }
 
 /* Header Login / Cart buttons */
-.tool-btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border: 2px solid #111111; border-radius: 50px; color: #111111; font-weight: 700; font-size: 14px; text-decoration: none; white-space: nowrap; background: #ffffff; }
-.tool-btn:hover { border-color: #F4511E; color: #F4511E; }
-.tool-btn-cart { background: #F4511E; border-color: #F4511E; color: #ffffff; }
+.tool-btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border: 2px solid #111111; border-radius: 50px; color: #111111 !important; font-weight: 700; font-size: 14px; text-decoration: none; white-space: nowrap; background: #ffffff; }
+.tool-btn:hover { border-color: #F4511E; color: #F4511E !important; }
+.tool-btn-cart { background: #F4511E; border-color: #F4511E; color: #ffffff !important; }
 .tool-btn-cart:hover { background: #111111; border-color: #111111; color: #ffffff; }
 @media (max-width: 767.98px) { .tool-btn { padding: 8px 13px; font-size: 13px; } }
