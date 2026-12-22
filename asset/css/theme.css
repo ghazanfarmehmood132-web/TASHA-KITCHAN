@@ -988,3 +988,23 @@ h1, h2, h3, h4 { color: #111111; }
 .tool-btn-cart { background: #F4511E; border-color: #F4511E; color: #ffffff !important; }
 .tool-btn-cart:hover { background: #111111; border-color: #111111; color: #ffffff; }
 @media (max-width: 767.98px) { .tool-btn { padding: 8px 13px; font-size: 13px; } }
+
+/* Navbar ek line meen: logo, menu, search, Login, Cart sab ek hi line (desktop) */
+@media (min-width: 992px) {
+    .main-header .header-row { flex-wrap: nowrap; gap: 14px; max-width: 1400px; }
+    .main-header .brand { flex-shrink: 0; }
+    .main-header .main-nav { margin: 0 auto; flex-shrink: 0; }
+    .main-header .main-nav .navbar-nav { flex-wrap: nowrap; }
+    .main-header .main-nav .nav-link { white-space: nowrap; padding: 8px 13px !important; }
+    .main-header .header-tools { flex-shrink: 0; gap: 10px; margin-left: 0; }
+    .main-header .header-search { width: 210px; }
+    .main-header .tool-btn { padding: 8px 14px; }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .main-header .header-row { gap: 8px; }
+    .main-header .brand img { width: 44px; height: 44px; }
+    .main-header .brand-text { font-size: 21px; }
+    .main-header .main-nav .nav-link { font-size: 14px; padding: 7px 9px !important; }
+    .main-header .header-search { width: 150px; }
+    .main-header .tool-btn { padding: 7px 11px; font-size: 13px; }
+}
