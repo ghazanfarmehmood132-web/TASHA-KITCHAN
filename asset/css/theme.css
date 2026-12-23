@@ -1019,3 +1019,12 @@ h1, h2, h3, h4 { color: #111111; }
     .menu-tools { display: flex; gap: 10px; padding: 10px 16px 6px; }
     .menu-tools .tool-btn { display: inline-flex !important; flex: 1; justify-content: center; }
 }
+
+/* Mobile: product cards 1 row meen 2 (detail page related + category) */
+@media (max-width: 767.98px) {
+    #galary > div { width: 50% !important; flex: 0 0 50% !important; max-width: 50% !important; padding: 5px; }
+    #galary .card { padding: 10px !important; height: 100%; }
+    #galary .card h6 { font-size: 13px; min-height: 32px; }
+    #galary .card .price { font-size: 14px; }
+    #galary .card .btn { padding: 8px 6px; font-size: 12px; }
+}
