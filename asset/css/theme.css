@@ -1008,3 +1008,14 @@ h1, h2, h3, h4 { color: #111111; }
     .main-header .header-search { width: 150px; }
     .main-header .tool-btn { padding: 7px 11px; font-size: 13px; }
 }
+
+/* Mobile: Login/Cart toggle menu meen, search bar full width */
+.menu-tools { display: none; }
+@media (max-width: 991.98px) {
+    .header-tools .tool-btn { display: none !important; }
+    .header-tools { width: 100%; }
+    .header-search { width: 100% !important; flex: 1 1 100%; display: flex; }
+    .header-search input { flex: 1 1 auto; width: 100%; min-width: 0; }
+    .menu-tools { display: flex; gap: 10px; padding: 10px 16px 6px; }
+    .menu-tools .tool-btn { display: inline-flex !important; flex: 1; justify-content: center; }
+}
